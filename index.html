@@ -166,6 +166,8 @@ a{color:var(--teal);text-underline-offset:3px}
 .ck b{display:block}
 .help{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:15px}
 .help b{color:var(--teal)}
+.hibp{margin-top:20px;padding:14px 18px;background:light-dark(#E8EEF0,#12343f);border:1px solid light-dark(#D5DEE2,#1d4451);border-radius:10px;font-size:15px}
+.hibp b{color:light-dark(var(--ink),#fff)}
 .tipw{position:relative;display:inline}
 .tip{all:unset;cursor:help;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;color:var(--teal);font-weight:600}
 .tip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
@@ -184,7 +186,8 @@ a{color:var(--teal);text-underline-offset:3px}
     <li><i>✓</i><div><b>Watch your bank and card statements</b>Report anything odd to your bank straight away; card losses are usually refunded.</div></li>
     <li><i>✓</i><div><b>Exposed ID? Get free help</b>IDCARE helps replace passports, licences and Medicare cards and can flag your ID.</div></li>
   </ul>
-  <div class="help"><span><b>Check if your email leaked</b> <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">haveibeenpwned.com</a></span><span><b>IDCARE</b> 1800 595 160 · <a href="https://www.idcare.org" target="_blank" rel="noopener">idcare.org</a></span><span><b>Report a cybercrime</b> 1300 292 371 · <a href="https://www.cyber.gov.au/report" target="_blank" rel="noopener">cyber.gov.au/report</a></span><span><b>Report a scam</b> <a href="https://www.scamwatch.gov.au/report-a-scam" target="_blank" rel="noopener">scamwatch.gov.au</a></span></div>
+  <div class="help"><span><b>IDCARE</b> 1800 595 160 · <a href="https://www.idcare.org" target="_blank" rel="noopener">idcare.org</a></span><span><b>Report a cybercrime</b> 1300 292 371 · <a href="https://www.cyber.gov.au/report" target="_blank" rel="noopener">cyber.gov.au/report</a></span><span><b>Report a scam</b> <a href="https://www.scamwatch.gov.au/report-a-scam" target="_blank" rel="noopener">scamwatch.gov.au</a></span></div>
+  <div class="hibp"><b>Wondering if your own email was leaked?</b> Check it for free at <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">haveibeenpwned.com</a>, a trusted service run by security researcher Troy Hunt.</div>
 </div></section>
 
 <style>
@@ -2291,7 +2294,7 @@ $('allbtn').addEventListener('click',()=>{showAll=true;render()});
 $('lat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showAll=true;q='';$('q').value='';f='all';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'));render();const c=document.getElementById('c-'+b.dataset.id);if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* version stamp: layout version + data timestamp + where this copy is served from */
-const PAGE_VERSION='v1.9 · 11 Dec 2026';
+const PAGE_VERSION='v1.10 · 11 Dec 2026';
 {const du=new Date(D.updated).toLocaleString('en-AU',{timeZone:'Australia/Brisbane',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
  const host=/pavelchmelar\.com\.au$/.test(location.hostname)?'live site':/github\.io$/.test(location.hostname)?'GitHub Pages':location.protocol==='file:'?'local file':'claude.ai preview';
  $('ver').textContent=`Page ${PAGE_VERSION} · Data ${du} AEST · ${D.incidents.length} records · ${host}`;}
