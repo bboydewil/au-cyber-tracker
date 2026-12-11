@@ -253,6 +253,11 @@ footer a{color:var(--mint)}
 .mbox input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 .mbox .cb{display:grid;grid-template-columns:20px 1fr;gap:8px;font-weight:400;font-size:13.5px}
 .mbox .cb input{width:18px;height:18px;margin-top:2px}
+.ok{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;background:light-dark(#E6FAF6,rgba(45,212,191,.12));border:1px solid var(--mint);border-radius:12px;padding:18px;margin:4px 0 18px}
+.okic{width:48px;height:48px;border-radius:50%;background:var(--mint);display:grid;place-items:center}
+.ok b{display:block;font-size:18px;color:light-dark(var(--ink),#fff);margin-bottom:4px}
+.ok span{font-size:15px;line-height:1.5}
+.okclose{width:100%}
 .err{color:var(--red);font-size:13.5px;min-height:1.2em}
 .x2{all:unset;position:absolute;right:10px;top:8px;width:40px;height:40px;display:grid;place-items:center;font-size:26px;cursor:pointer;color:var(--gr)}
 .x2:focus-visible{outline:2px solid var(--teal)}
@@ -269,7 +274,7 @@ footer a{color:var(--mint)}
     <button type="button" class="x2" id="closepro" aria-label="Close">×</button>
     <p class="eb">Analyst access</p>
     <h3 id="proh">Get the detailed tracker</h3>
-    <p>The analyst version adds attack vectors, threat-actor notes, leak-site claims and full sources, refreshed every 4 hours. Leave your details and I'll send you access.</p>
+    <p id="prointro">The analyst version adds attack vectors, threat-actor notes, leak-site claims and full sources, refreshed every 4 hours. Leave your details and I'll send you access.</p>
     <form id="proform" novalidate>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Work email<input name="email" type="email" autocomplete="email" required></label>
@@ -2284,7 +2289,7 @@ $('allbtn').addEventListener('click',()=>{showAll=true;render()});
 $('lat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showAll=true;q='';$('q').value='';f='all';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'));render();const c=document.getElementById('c-'+b.dataset.id);if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* version stamp: layout version + data timestamp + where this copy is served from */
-const PAGE_VERSION='v1.6 · 11 Dec 2026';
+const PAGE_VERSION='v1.7 · 11 Dec 2026';
 {const du=new Date(D.updated).toLocaleString('en-AU',{timeZone:'Australia/Brisbane',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
  const host=/pavelchmelar\.com\.au$/.test(location.hostname)?'live site':/github\.io$/.test(location.hostname)?'GitHub Pages':location.protocol==='file:'?'local file':'claude.ai preview';
  $('ver').textContent=`Page ${PAGE_VERSION} · Data ${du} AEST · ${D.incidents.length} records · ${host}`;}
@@ -2308,10 +2313,10 @@ $('proform').addEventListener('submit',async e=>{e.preventDefault();const f=e.cu
   if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')||!d.ok){$('proerr').textContent='Please add your name, a valid email and tick the box.';return}
   $('proerr').textContent='';let sent=false,why='';
   if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:d.name,email:d.email,company_role:d.org||'',consent:'yes',source:'Cyber tracker analyst access',_subject:'Analyst tracker access request: '+d.name})});sent=r.ok;if(!r.ok){try{const j=await r.json();why=(j.errors||[]).map(x=>x.message).join('; ')||j.error||('HTTP '+r.status)}catch(_){why='HTTP '+r.status}}}catch(err){why='could not reach the form service'}console.warn('Form submission failed:',why)}
-  const done=$('prodone');f.hidden=true;done.hidden=false;
-  if(sent){done.innerHTML='<p><b>Thanks, request received.</b> I\'ll be in touch shortly with access details.</p>'}
+  const done=$('prodone');f.hidden=true;$('prointro').hidden=true;done.hidden=false;
+  if(sent){$('proh').textContent='Request received';done.innerHTML='<div class="ok"><span class="okic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0C2B35" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Thanks, you\'re on the list.</b><span>I\'ll email you access details shortly. Check your inbox (and spam folder) for a message from Pavel Chmelar.</span></div></div><button type="button" class="btn okclose">Close</button>';done.querySelector('.okclose').addEventListener('click',closePro);done.querySelector('.okclose').focus()}
   else{const body=`Analyst tracker access request\nName: ${d.name}\nEmail: ${d.email}\nCompany/role: ${d.org||'-'}`;
-    done.innerHTML='<p><b>Almost done.</b> Please send this request by email to <span class="addr"></span><button type="button" class="copy" id="cpy">Copy request</button></p><p class="err" id="cpyok" style="color:var(--teal)"></p>';
+    $('proh').textContent='Almost done';done.innerHTML='<p><b>One more step.</b> Please send this request by email to <span class="addr"></span><button type="button" class="copy" id="cpy">Copy request</button></p><p class="err" id="cpyok" style="color:var(--teal)"></p>';
     done.querySelector('.addr').textContent=mailAddr();
     if(why){const w=document.createElement('p');w.className='claim';w.textContent='(Form service message: '+why+')';done.appendChild(w)}
     $('cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(body);$('cpyok').textContent='Copied. Paste it into an email to the address above.'}catch(_){$('cpyok').textContent='Copy blocked here. Write a short email with your name and company.'}})}
