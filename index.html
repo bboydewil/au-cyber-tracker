@@ -167,7 +167,7 @@ a{color:var(--teal);text-underline-offset:3px}
     <div class="dcard pro">
       <div class="eyeb">IT or security professional?</div>
       <h3>Get the analyst feed</h3>
-      <p>The detailed version adds attack vectors, threat actors, leak-site claims and full sources, refreshed every 4 hours.</p>
+      <p>Filterable breakdowns by attack vector, sector and threat group, weekly trends, ASD advisories, and CSV and briefing exports. Refreshed every 4 hours.</p>
       <button type="button" class="dbtn" id="openpro">Request access</button>
     </div>
   </div>
@@ -294,7 +294,7 @@ footer a{color:var(--mint)}
     <button type="button" class="x2" id="closepro" aria-label="Close">×</button>
     <p class="eb">Analyst access</p>
     <h3 id="proh">Get the detailed tracker</h3>
-    <p id="prointro">The analyst version adds attack vectors, threat-actor notes, leak-site claims and full sources, refreshed every 4 hours. Leave your details and I'll send you access.</p>
+    <p id="prointro">The analyst version adds breakdowns by attack vector, sector and threat group that you can filter by, weekly trends, ASD advisories and the government response, plus one-click CSV and briefing exports. Refreshed every 4 hours. Leave your details and I'll send you access.</p>
     <form id="proform" novalidate>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Work email<input name="email" type="email" autocomplete="email" required></label>
@@ -2309,7 +2309,7 @@ $('allbtn').addEventListener('click',()=>{showAll=true;render()});
 $('lat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showAll=true;q='';$('q').value='';f='all';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'));render();const c=document.getElementById('c-'+b.dataset.id);if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* version stamp: layout version + data timestamp + where this copy is served from */
-const PAGE_VERSION='v1.11 · 11 Dec 2026';
+const PAGE_VERSION='v1.12 · 11 Dec 2026';
 {const du=new Date(D.updated).toLocaleString('en-AU',{timeZone:'Australia/Brisbane',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
  const host=/pavelchmelar\.com\.au$/.test(location.hostname)?'live site':/github\.io$/.test(location.hostname)?'GitHub Pages':location.protocol==='file:'?'local file':'claude.ai preview';
  $('ver').textContent=`Page ${PAGE_VERSION} · Data ${du} AEST · ${D.incidents.length} records · ${host}`;}
