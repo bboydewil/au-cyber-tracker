@@ -309,7 +309,7 @@ footer a{color:var(--mint)}
 
 <script id="data" type="application/json">
 {
-"updated": "2026-12-12T04:00:00+10:00",
+"updated": "2026-12-12T07:52:15+10:00",
 "log": [
 {
 "d": "2026-12-10",
@@ -350,6 +350,10 @@ footer a{color:var(--mint)}
 {
 "d": "2026-12-12",
 "t": "04:00 – Added University of Sydney: a cyber incident in its School of Mathematics and Statistics; two servers taken offline and some higher-risk networks disconnected. Added SwanCare (WA aged care), told of an incident at its email provider Campaign Monitor; no evidence personal data affected. Australia Post began a further round of notifications. Woolworths online still offline, day five. No new leak-site claims on ransomware.live since 9 Dec."
+},
+{
+"d": "2026-12-12",
+"t": "07:52 – Added Virgin Australia: an unauthorised party accessed current and former staff and contractor information through a breach at the outside provider of its employee inquiry system; its own systems unaffected. Megaport says the Latitude.sh incident is not material (20 servers accessed, five compromised). Woolworths online still offline on day five; group gift cards still unusable. No new leak-site claims on ransomware.live since 9 Dec."
 }
 ],
 "gov": [
@@ -420,7 +424,7 @@ footer a{color:var(--mint)}
 "n": 14000000,
 "data": "Names, dates of birth, addresses, emails, phone numbers, Everyday Rewards card numbers. Not cards, bank details or passwords.",
 "actor": "Not identified. Forum seller KrimCo is offering 10.3M records it says are Woolworths' for US$100–200k (unverified). No ransom demand received.",
-"systems": "Online shopping, apps and Everyday Rewards offline across Woolworths (AU/NZ), BIG W and Milkrun; Direct to Boot and delivery unavailable; gift cards not accepted; online orders refunded. Stores open and stock still reaching them, per the National Cyber Security Coordinator; the PM says supply is adequate, Coles has stepped in where needed and people should not panic-buy. The Victorian Farmers Federation says Woolworths has not been placing fruit and vegetable orders with growers. A staff notice on 8 Dec listed more than 20 internal store systems as unavailable, including inventory, markdowns, delivery fleet, scan-and-go trolleys and hot food production; staff fell back to paper records and personal phones, and some internal systems have since been restored. Woolworths says distribution centres are open, with about 1,500 deliveries to more than 1,000 stores on 10 Dec. Some back-end supply systems were restored on 10 Dec, but the website, app and Everyday Rewards were still offline into 12 Dec, the fifth day, with no restore timeframe; the CEO declined to say how the attack happened, citing the NSW Police Cybercrime Squad's criminal investigation. Shares fell about 7% over the week.",
+"systems": "Online shopping, apps and Everyday Rewards offline across Woolworths (AU/NZ), BIG W and Milkrun; Direct to Boot and delivery unavailable; Woolworths Group gift cards (including WISH, BIG W, Dan Murphy's and BWS cards) cannot be used or bought, and Everyday Rewards only earns points when the card is scanned, with discounts and balances offline; online orders refunded. Stores open and stock still reaching them, per the National Cyber Security Coordinator; the PM says supply is adequate, Coles has stepped in where needed and people should not panic-buy. The Victorian Farmers Federation says Woolworths has not been placing fruit and vegetable orders with growers. A staff notice on 8 Dec listed more than 20 internal store systems as unavailable, including inventory, markdowns, delivery fleet, scan-and-go trolleys and hot food production; staff fell back to paper records and personal phones, and some internal systems have since been restored. Woolworths says distribution centres are open, with about 1,500 deliveries to more than 1,000 stores on 10 Dec. Some back-end supply systems were restored on 10 Dec, but the website, app and Everyday Rewards were still offline on the morning of 12 Dec, the fifth day; Woolworths' own update gives no restore date and says new online orders cannot be picked or packed, and most refunds for undelivered orders have been processed; the CEO declined to say how the attack happened, citing the NSW Police Cybercrime Squad's criminal investigation. Shares fell about 7% over the week.",
 "cause": "",
 "vec": [
 "Undisclosed"
@@ -429,6 +433,10 @@ footer a{color:var(--mint)}
 [
 "Woolworths",
 "https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+],
+[
+"Woolworths online services update",
+"https://www.woolworthsgroup.com.au/au/en/media/latest-news.html"
 ],
 [
 "Nacionale (status 11 Dec)",
@@ -669,7 +677,7 @@ footer a{color:var(--mint)}
 "n": 0,
 "data": "Back-office database with limited customer details.",
 "actor": "Not identified.",
-"systems": "Latitude.sh unit impacted: five servers reported compromised. Megaport core network unaffected. Some Latitude.sh users claim cryptocurrency was drained (one claims nearly US$1M); not confirmed by the company.",
+"systems": "Latitude.sh unit impacted: Megaport says 20 physical servers were accessed and five compromised. Megaport core network unaffected. On 11 Dec Megaport told the market it does not consider the incident material and does not expect a material financial or operational impact; shares recovered. Some Latitude.sh users claim cryptocurrency was drained (one claims nearly US$1M); not confirmed by the company.",
 "cause": "Compromise of servers in the Latitude.sh compute business. How attackers got in has not been said.",
 "vec": [
 "Undisclosed"
@@ -686,6 +694,14 @@ footer a{color:var(--mint)}
 [
 "The Nightly list",
 "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109"
+],
+[
+"Kalkine 11 Dec",
+"https://kalkinemedia.com/au/stocks/technology/megaport-asxmp1-rebounds-after-confirming-latitude-cyber-incident-is-not-material"
+],
+[
+"Reuters via The Standard",
+"https://www.thestandard.com.hk/world/article/351105/Australian-cyber-breaches-mount-in-2026"
 ]
 ]
 },
@@ -789,6 +805,35 @@ footer a{color:var(--mint)}
 [
 "Assured breach tracker",
 "https://assured.au/insights/australian-breach-tracker/"
+]
+]
+},
+{
+"id": "virgin",
+"org": "Virgin Australia",
+"sector": "Aviation",
+"detected": "",
+"disclosed": "2026-12-11",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "The airline says an investigation into a cyber incident at an outside provider of its employee inquiry management system found that an unauthorised party accessed information about current and former employees and contractors.",
+"affected": "Current and former employees and contractors (number not disclosed)",
+"n": 0,
+"data": "Information about current and former employees and contractors held in the provider's employee inquiry system (details not specified). No customer data has been reported as affected.",
+"actor": "Not identified.",
+"systems": "Virgin Australia says its own systems were not affected. Flights operating normally.",
+"cause": "Breach at a third-party provider that runs the system Virgin Australia uses to handle staff inquiries (provider not named), not Virgin's own network. Staff and former staff should watch for scam messages that use HR or payroll details.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"Reuters via The Standard",
+"https://www.thestandard.com.hk/world/article/351105/Australian-cyber-breaches-mount-in-2026"
+],
+[
+"MarketScreener (Reuters)",
+"https://au.marketscreener.com/news/australian-cyber-breaches-mount-in-2026-ce7850dbda88f72c"
 ]
 ]
 },
@@ -2392,7 +2437,7 @@ footer a{color:var(--mint)}
 },
 {
 "n": "Unattributed",
-"t": "No group has been named for Australia Post, NAB's DDoS, Bunnings, David Jones, the University of Sydney, the Attorney-General's Department, DoorDash or most others. The PM says agencies see no sign of a state actor so far; Burke says there is no single source behind the biggest attacks and that the ASD holds significant information on who the hackers are but is withholding it. Treasurer Chalmers says several actors are at work, possibly a mix of state and non-state."
+"t": "No group has been named for Australia Post, NAB's DDoS, Bunnings, David Jones, Virgin Australia, the University of Sydney, the Attorney-General's Department, DoorDash or most others. The PM says agencies see no sign of a state actor so far; Burke says there is no single source behind the biggest attacks and that the ASD holds significant information on who the hackers are but is withholding it. Treasurer Chalmers says several actors are at work, possibly a mix of state and non-state."
 }
 ]
 }
