@@ -35,8 +35,10 @@ a{color:var(--teal);text-underline-offset:3px}
 <style>
 .hero{background:var(--ink);color:#fff}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:32px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;letter-spacing:.12em;color:#fff;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.12em;color:#fff;text-transform:uppercase}
 .logo svg{height:26px;width:auto;display:block}
+.logo:hover span:not(.eyeb){color:var(--mint)}
+.logo:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:4px}
 .logo .eyeb{font-size:12px;letter-spacing:.18em;margin-left:4px}
 .top a.shake{animation:shake .7s ease-in-out 2}
 @keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-5px) rotate(-2deg)}30%{transform:translateX(5px) rotate(2deg)}45%{transform:translateX(-4px) rotate(-1deg)}60%{transform:translateX(4px) rotate(1deg)}75%{transform:translateX(-2px)}}
@@ -67,7 +69,7 @@ a{color:var(--teal);text-underline-offset:3px}
 @media(max-width:860px){.hg{grid-template-columns:1fr}}
 </style>
 <header class="band hero"><div class="wrap">
-  <div class="top"><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="62" width="24" height="24" rx="5" fill="#D1F2F1"/><rect x="38" y="38" width="24" height="24" rx="5" fill="#D1F2F1"/><rect x="62" y="14" width="24" height="24" rx="5" fill="#3DE8C9"/></svg><span>Pavel Chmelar</span><span class="eyeb">Cyber alerts</span></div><a class="gbtn" href="#business" id="protbtn">Protect your business</a></div>
+  <div class="top"><a class="logo" href="https://pavelchmelar.com.au" title="Pavel Chmelar, IT Systems &amp; Security Consultant"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="62" width="24" height="24" rx="5" fill="#D1F2F1"/><rect x="38" y="38" width="24" height="24" rx="5" fill="#D1F2F1"/><rect x="62" y="14" width="24" height="24" rx="5" fill="#3DE8C9"/></svg><span>Pavel Chmelar</span><span class="eyeb">Cyber alerts</span></a><a class="gbtn" href="#business" id="protbtn">Protect your business</a></div>
   <div class="hg"><div>
   <h1>Australian cyber attack tracker</h1>
   <p class="sub eyeb">Who's been hit · what was taken · what to do</p>
@@ -2289,7 +2291,7 @@ $('allbtn').addEventListener('click',()=>{showAll=true;render()});
 $('lat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showAll=true;q='';$('q').value='';f='all';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'));render();const c=document.getElementById('c-'+b.dataset.id);if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* version stamp: layout version + data timestamp + where this copy is served from */
-const PAGE_VERSION='v1.7 · 11 Dec 2026';
+const PAGE_VERSION='v1.8 · 11 Dec 2026';
 {const du=new Date(D.updated).toLocaleString('en-AU',{timeZone:'Australia/Brisbane',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
  const host=/pavelchmelar\.com\.au$/.test(location.hostname)?'live site':/github\.io$/.test(location.hostname)?'GitHub Pages':location.protocol==='file:'?'local file':'claude.ai preview';
  $('ver').textContent=`Page ${PAGE_VERSION} · Data ${du} AEST · ${D.incidents.length} records · ${host}`;}
