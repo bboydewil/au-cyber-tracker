@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Australian cyber attack tracker</title>
+<meta name="claude:search" content="A plain-language public tracker of cyber attacks and data breaches affecting Australians since November 2026, updated every few hours. Visitors search for a company to see if it was hit, what was taken and what to do next, with a protect-yourself checklist and a contact panel for an independent IT security consultant. Dark teal and mint consumer-safety style, like a public alert board.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%2214%22 y=%2262%22 width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23018076%22/%3E%3Crect x=%2238%22 y=%2238%22 width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23018076%22/%3E%3Crect x=%2262%22 y=%2214%22 width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%233DE8C9%22/%3E%3C/svg%3E">
+<style>
+/* VOICE: calm public-safety notice; plain words, no jargon, practical next steps.
+   IDEA: a public alert board you check before you panic: "was my company hit, and what do I do?"
+   PICTURE: the dark hero holding a big company search and three live figures.
+   COLOUR and TYPE: pavelchmelar.com.au system: ink #0C2B35, mint #2DD4BF, logo gradient green-teal-blue; Inter 400-800.
+   LAYOUT: hero search, filters + collapsed alert cards, protect-yourself checklist, business CTA panel, footer. */
+:root{color-scheme:light dark;--ink:#0C2B35;--ink-deep:#081f27;--mint:#2DD4BF;--g2:#37ab9c;--grad:linear-gradient(100deg,#1fb284 0%,#37ab9c 40%,#3c82be 100%);--teal:light-dark(#0f857a,#2DD4BF);--mist:light-dark(#D1F2F1,#123c47);--bg:light-dark(#fff,#071f27);--tx:light-dark(#0A2322,#e3eeee);--gr:light-dark(#5f6b6b,#9fb3b3);--rule:light-dark(#cfe3e2,#1d4451);--red:#B42318;--alert:#FF8A5C;--card:light-dark(#F4F6F7,#0f2f39);--cardb:light-dark(#E3E8EA,#1d4451)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.eyeb{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--g2)}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;padding:14px 26px;min-height:48px;border-radius:999px;border:0;cursor:pointer;color:#fff;background:var(--grad);background-size:160% 160%;box-shadow:0 8px 24px -8px rgba(31,178,132,.55);text-decoration:none;transition:.25s ease;font-family:inherit}
+.gbtn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(60,130,190,.6)}
+.gbtn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--teal);text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ink);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;letter-spacing:.12em;color:#fff;text-transform:uppercase}
+.logo svg{height:26px;width:auto;display:block}
+.logo .eyeb{font-size:12px;letter-spacing:.18em;margin-left:4px}
+.top a.shake{animation:shake .7s ease-in-out 2}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-5px) rotate(-2deg)}30%{transform:translateX(5px) rotate(2deg)}45%{transform:translateX(-4px) rotate(-1deg)}60%{transform:translateX(4px) rotate(1deg)}75%{transform:translateX(-2px)}}
+.top a.gbtn{padding:10px 20px;min-height:42px;font-size:14.5px}
+.hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:800;max-width:18ch}
+.sub{margin:16px 0 0;display:block}
+.lede{color:rgba(255,255,255,.82);max-width:60ch;margin:16px 0 0;font-size:17px}
+.check{margin-top:26px;max-width:620px}
+.check label{display:block;font-weight:600;margin-bottom:8px}
+.check input{width:100%;font-size:17px;font-family:inherit;min-height:54px;padding:0 18px;border-radius:10px;border:2px solid var(--mint);background:#fff;color:#0A2322}
+.check input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.hint{font-size:14px;color:#D9D9D9;margin-top:8px;min-height:1.5em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:30px}
+.fig{border-left:3px solid var(--alert);padding:4px 0 4px 14px}
+.fig b{display:block;font-size:clamp(30px,4vw,40px);font-weight:700;color:var(--alert);white-space:nowrap}
+.fig span{font-size:14px;color:#D9D9D9}
+.upd{font-size:13px;color:#9fb3b3;margin-top:22px}
+.hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lat{background:rgba(255,255,255,.05);border:1px solid rgba(60,232,201,.35);border-radius:10px;padding:16px 18px}
+.lat .eb{color:var(--mint)}
+.lat ol{list-style:none;margin:6px 0 0;padding:0}
+.lat li{border-top:1px solid rgba(255,255,255,.12)}
+.lat button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;cursor:pointer;min-height:44px}
+.lat button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.lat .o{font-weight:600;color:#fff}.lat .d{font-size:13px;color:#9fb3b3;grid-column:1}
+.lat .x{grid-row:1/3;grid-column:2;align-self:center;font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;white-space:nowrap}
+.x.s-down{background:var(--red);color:#fff}.x.s-disrupted{background:#FEF0C7;color:#7A2E0E}.x.s-operating{border:1px solid var(--mint);color:var(--mint)}.x.s-unclear{border:1px dashed #9fb3b3;color:#9fb3b3}
+@media(max-width:860px){.hg{grid-template-columns:1fr}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div class="top"><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="62" width="24" height="24" rx="5" fill="#D1F2F1"/><rect x="38" y="38" width="24" height="24" rx="5" fill="#D1F2F1"/><rect x="62" y="14" width="24" height="24" rx="5" fill="#3DE8C9"/></svg><span>Pavel Chmelar</span><span class="eyeb">Cyber alerts</span></div><a class="gbtn" href="#business" id="protbtn">Protect your business</a></div>
+  <div class="hg"><div>
+  <h1>Australian cyber attack tracker</h1>
+  <p class="sub eyeb">Who's been hit · what was taken · what to do</p>
+  <p class="lede" id="lede"></p>
+  <div class="check">
+    <label for="q">Check a company you deal with</label>
+    <input id="q" type="search" placeholder="e.g. Woolworths, Australia Post, Flight Centre" autocomplete="off">
+    <div class="hint" id="hint" aria-live="polite"></div>
+  </div>
+  </div>
+  <aside class="lat" aria-label="Latest alerts"><p class="eb">Latest alerts</p><ol id="lat"></ol></aside>
+  </div>
+  <div class="figs" id="figs"></div>
+  <p class="upd" id="upd"></p>
+</div></header>
+
+<style>
+.lst h2,.prot h2{font-size:clamp(28px,4vw,40px);font-weight:800;color:light-dark(var(--ink),#fff);margin:8px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-weight:600;font-size:15px;font-family:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--tx);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.cnt{font-size:14px;color:var(--gr);margin:0 0 12px}
+.grid{border:1px solid var(--cardb);border-radius:10px;overflow:hidden;background:var(--bg)}
+.thead,.card>summary{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.3fr) 92px 150px 18px;gap:14px;align-items:center}
+.thead{padding:10px 16px 10px 20px;background:var(--card);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gr)}
+.card{border-top:1px solid var(--cardb);border-left:4px solid var(--gr);scroll-margin-top:16px}
+.card.k-down{border-left-color:var(--red)}.card.k-disrupted{border-left-color:#F79009}.card.k-operating{border-left-color:var(--teal)}
+.card[open]{background:var(--card)}
+.card>summary{list-style:none;cursor:pointer;padding:12px 16px;min-height:52px}
+.card>summary:hover{background:var(--card)}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.card h3{font-size:15.5px;font-weight:700;color:light-dark(var(--ink),#fff);line-height:1.3}
+.unc{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;color:light-dark(#7A2E0E,#FBC88A);background:light-dark(#FEF0C7,rgba(247,144,9,.15));border-radius:6px;padding:1px 7px}
+.c-sec,.c-date{font-size:14px;color:var(--gr)}.c-date{white-space:nowrap}
+.chev{width:10px;height:10px;border-right:2px solid var(--gr);border-bottom:2px solid var(--gr);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.card[open] .chev{transform:rotate(-135deg);margin-top:4px}
+.st{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:12px;white-space:nowrap;justify-self:start;background:var(--bg)}
+.s-down{background:var(--red);color:#fff}.s-disrupted{background:#FEF0C7;color:#7A2E0E;border:1px solid #F79009}.s-operating{color:var(--teal);border:1px solid var(--teal)}.s-unclear{color:var(--gr);border:1px dashed var(--gr)}
+.lead{margin:0;font-size:15px}
+.allbtn{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--cardb)}
+@media(max-width:640px){.thead{display:none}.card>summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"o s" "m m";gap:4px 10px}.c-org{grid-area:o}.st{grid-area:s;justify-self:end}.c-sec{grid-area:m;font-size:13px}.c-date,.chev{display:none}.c-sec::after{content:attr(data-d)}}
+.body{padding:4px 20px 20px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;max-width:860px}
+.eb{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--teal);text-transform:uppercase;margin:0 0 2px}
+.body p{margin:0}
+.todo{margin:0;padding-left:18px}.todo li{margin:3px 0}
+.src{font-size:12.5px;color:var(--gr);display:flex;flex-wrap:wrap;gap:4px 12px;max-width:100%}.src a{overflow-wrap:anywhere}
+.claim{font-size:12.5px;color:var(--gr);font-style:normal}
+.empty{padding:24px;border:1px dashed var(--rule);border-radius:6px;text-align:center;color:var(--gr)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:24px}
+.dcard{border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.dcard p{margin:0;font-size:15.5px}
+.dcard>a,.dcard>button{margin-top:auto;width:100%}
+.dcard .eyeb{margin-bottom:2px}
+.biz{background:var(--ink);color:rgba(255,255,255,.85);border-top:4px solid var(--alert)}
+.biz .big{font-size:clamp(38px,5vw,52px);font-weight:800;line-height:1;color:var(--alert);letter-spacing:-.02em}
+.biz .of{font-size:18px;font-weight:600;color:#fff;letter-spacing:0}
+.biz #mid{margin-bottom:8px}
+.pro{background:var(--card);border:1px solid var(--cardb);border-top:4px solid var(--ink);color:var(--tx)}
+.pro h3{font-size:22px;font-weight:800;color:light-dark(var(--ink),#fff)}
+.pro p{margin-bottom:8px}
+.dbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;border:1.5px solid light-dark(var(--ink),#fff);background:none;color:light-dark(var(--ink),#fff);font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;transition:.2s}
+.dbtn:hover{background:light-dark(var(--ink),#fff);color:light-dark(#fff,var(--ink))}
+.dbtn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+</style>
+<section class="band lst" id="incidents"><div class="wrap">
+  <div class="eyeb">Live tracker</div>
+  <h2>Recent attacks and breaches</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  <p class="cnt" id="cnt"></p>
+  <div class="grid" role="table" aria-label="Incidents"><div class="thead" aria-hidden="true"><span>Organisation</span><span>Sector</span><span>Reported</span><span>Status</span><span></span></div><div id="cards"></div><div class="allbtn" id="allwrap" hidden><button type="button" class="chip" id="allbtn"></button></div></div>
+  <div class="duo">
+    <div class="dcard biz">
+      <div class="eyeb">Running a business?</div>
+      <p class="big"><span id="supn"></span> <span class="of" id="supof"></span></p>
+      <p id="mid"></p>
+      <a class="gbtn" href="#business">Check your exposure</a>
+    </div>
+    <div class="dcard pro">
+      <div class="eyeb">IT or security professional?</div>
+      <h3>Get the analyst feed</h3>
+      <p>The detailed version adds attack vectors, threat actors, leak-site claims and full sources, refreshed every 4 hours.</p>
+      <button type="button" class="dbtn" id="openpro">Request access</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.prot{background:light-dark(#f4fbfb,#0a2730)}
+.ck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 32px;list-style:none;padding:0;margin:0}
+.ck li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.ck i{width:24px;height:24px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-style:normal;color:var(--ink);font-weight:700;font-size:14px}
+.ck b{display:block}
+.help{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:15px}
+.help b{color:var(--teal)}
+.tipw{position:relative;display:inline}
+.tip{all:unset;cursor:help;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;color:var(--teal);font-weight:600}
+.tip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.pop{display:none;position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;width:min(300px,80vw);background:var(--ink);color:#D9D9D9;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.pop b{display:block;color:var(--mint);margin-bottom:4px}.pop a{color:#fff;font-weight:600}.pop small{display:block;margin-top:6px;color:#9fb3b3;font-size:12px}
+.tipw:hover .pop,.tipw:focus-within .pop,.tipw.on .pop{display:block}
+</style>
+<section class="band prot" id="protect"><div class="wrap">
+  <div class="eyeb">Stay safe</div>
+  <h2>Protect yourself after a breach</h2>
+  <ul class="ck">
+    <li><i>✓</i><div><b>Expect convincing scams</b>Criminals use stolen names and addresses to sound real. Hang up and call the company on a number from its official website.</div></li>
+    <li><i>✓</i><div><b>Turn on multi-factor authentication (MFA)</b>Also called two-step login: a code from an app or text on top of your password. Start with email, banking and myGov; an authenticator app is safer than SMS.</div></li>
+    <li><i>✓</i><div><b>Change reused passwords</b>If one site's password leaks, every account using it is at risk. A <span class="tipw"><button type="button" class="tip" aria-expanded="false" aria-controls="pmtip">password manager</button><span class="pop" id="pmtip" role="tooltip"><b>Trusted options</b><a href="https://proton.me/pass" target="_blank" rel="noopener">Proton Pass</a> Swiss, privacy-focused, free plan<br><a href="https://1password.com" target="_blank" rel="noopener">1Password</a> polished, great for families and teams<br><a href="https://bitwarden.com" target="_blank" rel="noopener">Bitwarden</a> open source, generous free plan<small>Independent suggestions, no paid links.</small></span></span> creates and remembers a unique one for every site.</div></li>
+    <li><i>✓</i><div><b>Never click links in "fix your account" messages</b>Go to the company's app or website yourself instead.</div></li>
+    <li><i>✓</i><div><b>Watch your bank and card statements</b>Report anything odd to your bank straight away; card losses are usually refunded.</div></li>
+    <li><i>✓</i><div><b>Exposed ID? Get free help</b>IDCARE helps replace passports, licences and Medicare cards and can flag your ID.</div></li>
+  </ul>
+  <div class="help"><span><b>IDCARE</b> 1800 595 160 · <a href="https://www.idcare.org" target="_blank" rel="noopener">idcare.org</a></span><span><b>Report a cybercrime</b> 1300 292 371 · <a href="https://www.cyber.gov.au/report" target="_blank" rel="noopener">cyber.gov.au/report</a></span><span><b>Report a scam</b> <a href="https://www.scamwatch.gov.au/report-a-scam" target="_blank" rel="noopener">scamwatch.gov.au</a></span></div>
+</div></section>
+
+<style>
+.cta{background:var(--ink);color:#fff}
+.pitch{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.cta h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-top:12px}
+.pitch p{color:rgba(255,255,255,.8);font-size:17px;margin:16px 0 0;max-width:52ch}
+.pitch .speed{color:#fff;border-left:3px solid var(--alert);padding-left:14px}
+.srcn{display:block;margin-top:4px;font-size:12.5px;color:rgba(255,255,255,.55)}.srcn a{color:rgba(255,255,255,.7)}
+.svc{display:grid;gap:20px;margin-top:30px}
+.svc div{border-left:2px solid;border-image:var(--grad) 1;padding-left:16px;color:rgba(255,255,255,.8);font-size:14.5px;line-height:1.55}
+.svc b{display:block;color:#fff;font-size:15.5px;font-weight:700;margin-bottom:4px}
+.ccard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:clamp(22px,3vw,34px)}
+.ccard h3{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:12px 0 12px}
+.ccard>p{color:rgba(255,255,255,.8);font-size:16px;margin:0 0 24px}
+.ccard .direct{font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.62);margin:22px 0 12px}
+.methods{display:flex;gap:10px;flex-wrap:wrap}
+.method{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;min-height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:500;color:#fff;cursor:pointer;transition:.25s;text-decoration:none;background:none;font-family:inherit;overflow-wrap:anywhere}
+.method:hover{border-color:var(--mint);background:rgba(255,255,255,.05)}
+.method:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.method svg{width:15px;height:15px;stroke:var(--mint);fill:none;stroke-width:2;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;padding:14px 26px;min-height:48px;border-radius:999px;border:0;cursor:pointer;color:#fff;background:var(--grad);box-shadow:0 8px 24px -8px rgba(31,178,132,.55);text-decoration:none;font-family:inherit}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media(max-width:760px){.pitch{grid-template-columns:1fr}}
+</style>
+<section class="band cta" id="business"><div class="wrap">
+  <div class="pitch">
+    <div>
+      <div class="eyeb">For business owners</div>
+      <h2>Could your business be next on this list?</h2>
+      <p id="ctaline">Most breaches here started somewhere ordinary: a supplier's system, a tricked staff member, or software nobody patched. I help growing businesses find and fix those gaps before attackers do.</p>
+      <p class="speed">And attacks have sped up sharply. Once inside, criminals now typically spread to other systems in about 30 minutes, and the fastest steal data in just over an hour. <span class="srcn">Sources: <a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/" target="_blank" rel="noopener">CrowdStrike 2026</a>, <a href="https://www.paloaltonetworks.com/blog/2026/02/unit-42-global-ir-report" target="_blank" rel="noopener">Unit 42 2026</a></span></p>
+    <div class="svc">
+      <div><b>Security health check</b>A plain-English review of your systems, accounts and backups, with a short fix list.</div>
+      <div><b>Supplier risk review</b>Which outside providers hold your customer data, and what happens if they're breached.</div>
+      <div><b>Incident readiness</b>A simple plan for the first 24 hours: who to call, what to switch off, what to tell customers.</div>
+    </div>
+
+    </div>
+    <div class="ccard" id="contact">
+      <div class="eyeb">Check your exposure</div>
+      <h3>Not sure where your business stands?</h3>
+      <p>Book a free 30-minute security chat. We'll go through what this wave of breaches means for you: the suppliers holding your data, your accounts and your backups. You'll leave knowing your biggest gap.</p>
+      <a class="gbtn" href="https://calendly.com/pavelchmelar/30min" target="_blank" rel="noopener">Book a free security chat</a>
+      <p class="direct">Or reach me directly</p>
+    <div class="methods">
+      <a class="method" href="tel:+61491040434"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>0491 040 434</a>
+      <a class="method" id="emailBtn" role="button" tabindex="0" aria-label="Show email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg><span id="emailText">Show email</span></a>
+      <a class="method" href="https://www.linkedin.com/in/pach/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+    </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--ink-deep);color:rgba(255,255,255,.6);font-size:12.5px;text-align:center}
+footer .s{max-width:820px;margin:10px auto 0}
+footer a{color:var(--mint)}
+.fl{letter-spacing:.08em;line-height:1.9}.fl .sep{color:var(--g2);margin:0 8px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,20,26,.6);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;background:var(--bg);color:var(--tx);border-radius:12px;border-top:4px solid var(--mint);padding:22px 22px 20px;width:min(460px,100%);max-height:90vh;overflow:auto;text-align:left}
+.mbox h3{font-size:22px;color:light-dark(var(--ink),#fff);margin:2px 0 8px}
+.mbox p{margin:0 0 12px;font-size:14.5px}
+.mbox label{display:block;font-weight:600;font-size:14px;margin-bottom:10px}
+.mbox input:not([type=checkbox]){display:block;width:100%;margin-top:4px;min-height:44px;padding:0 12px;font-size:16px;font-family:inherit;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--tx)}
+.mbox input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.mbox .cb{display:grid;grid-template-columns:20px 1fr;gap:8px;font-weight:400;font-size:13.5px}
+.mbox .cb input{width:18px;height:18px;margin-top:2px}
+.err{color:var(--red);font-size:13.5px;min-height:1.2em}
+.x2{all:unset;position:absolute;right:10px;top:8px;width:40px;height:40px;display:grid;place-items:center;font-size:26px;cursor:pointer;color:var(--gr)}
+.x2:focus-visible{outline:2px solid var(--teal)}
+.copy{all:unset;cursor:pointer;color:var(--teal);font-weight:700;text-decoration:underline;margin-left:6px}
+</style>
+<footer class="band" style="padding-top:40px;padding-bottom:40px">
+  <div class="fl">PAVEL CHMELAR <span class="sep">·</span> IT SYSTEMS &amp; SECURITY CONSULTANT <span class="sep">·</span> SUNSHINE COAST, QLD<br><span style="opacity:.7">© 2026 · <a href="https://pavelchmelar.com.au" target="_blank" rel="noopener">pavelchmelar.com.au</a></span></div>
+  <p class="s">Independent tracker compiled from company statements, ASX announcements, news reports and specialist breach trackers (IronSights, Australian Cyber Aware, ransomware.live, Cyber Daily). Criminal claims are marked as unconfirmed. General information only, not legal or financial advice. </p>
+</footer>
+<div class="modal" id="pro" role="dialog" aria-modal="true" aria-labelledby="proh" hidden>
+  <div class="mbox">
+    <button type="button" class="x2" id="closepro" aria-label="Close">×</button>
+    <p class="eb">Analyst access</p>
+    <h3 id="proh">Get the detailed tracker</h3>
+    <p>The analyst version adds attack vectors, threat-actor notes, leak-site claims and full sources, refreshed every 4 hours. Leave your details and I'll send you access.</p>
+    <form id="proform" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Company and role <span style="font-weight:400;color:var(--gr)">(optional)</span><input name="org" autocomplete="organization"></label>
+      <label class="cb"><input type="checkbox" name="ok" required> I agree to be contacted by Pavel Chmelar about this request. No spam, no sharing.</label>
+      <p class="err" id="proerr" aria-live="polite"></p>
+      <button type="submit" class="btn" style="border:0;cursor:pointer">Request access</button>
+    </form>
+    <div id="prodone" hidden></div>
+  </div>
+</div>
+
+<script id="data" type="application/json">
+{
+"updated": "2026-12-11T15:46:00+10:00",
+"log": [
+{
+"d": "2026-12-10",
+"t": "Tracker created with 30 incidents disclosed 1–10 December, plus precautionary shutdowns at Chemist Warehouse and Queensland school websites."
+},
+{
+"d": "2026-12-10",
+"t": "Added 25 November incidents (Flight Centre, Optimizely supply-chain skimmer, Peninsula Energy, Coles, Cabcharge, Bell Financial and more) plus December leak-site claims, from specialist trackers IronSights, Australian Cyber Aware and ransomware.live. Updated Dan Murphy's, Megaport, Regis, Estia and DoorDash details."
+},
+{
+"d": "2026-12-11",
+"t": "03:45 – Overnight check: no new major disclosures. Added leak-site claims against Repco (N0n), Langdon Ingredients (Aurora), Arnold Thomas & Becker and Velocity Trade (2027 Dataleaks) to the December claims card; added Australia Post helplines and the reporting-delay scrutiny; added ACSC SIM-swap alert. Woolworths online still offline with no restore date."
+},
+{
+"d": "2026-12-11",
+"t": "07:50 – Queensland Justice: minister says the attack began with phishing and human error. Australia Post: attacker reached two pre-production test environments (API testing and payroll remediation), not core systems. Added Everlight Radiology (2027 Dataleaks claim). Ransom deadlines for eight 2027 Dataleaks health victims passed early 11 Dec. .NET advisory updated with the flaw's NemesIIS name. Woolworths online still offline."
+},
+{
+"d": "2026-12-11",
+"t": "11:55 – Added Attorney-General's Department breach of the Family Dispute Resolution practitioner register (names, home addresses, dates of birth; vulnerability since fixed). Second actively exploited Microsoft IIS flaw patched (CVE-2026-105519). PM, Home Affairs and ASD national briefing added. JCU, Adina/TFE, ForHealth and Latrobe details updated. Woolworths online still offline, day four."
+},
+{
+"d": "2026-12-11",
+"t": "15:46 – Regional Australia Bank: breach identified 9 Dec may involve contact, account and past transaction details; online banking security tightened. PM announces a new privacy-law tranche for the new year. ASD warns of fake IT support on Microsoft Teams and says attacks are being reported about every six minutes. Woolworths online still offline; growers say fruit and vegetable orders have stopped. No new leak-site claims since 8 Dec."
+}
+],
+"gov": [
+{
+"d": "8 Dec",
+"t": "ASD's ACSC publishes an alert on SIM-swap fraud, warning that criminals hijack phone numbers to get into online accounts, a risk heightened by the breached contact details."
+},
+{
+"d": "9 Dec",
+"t": "PM convenes National Security Committee with heads of ASD, AFP and ONI. Home Affairs Minister Tony Burke meets major supermarkets and retailers. National Coordination Mechanism meets."
+},
+{
+"d": "10 Dec",
+"t": "Second National Coordination Mechanism meeting. ASIC and APRA hold an emergency roundtable with ASD for hundreds of banks, super funds and insurers; plans against AI-powered hacking and for post-quantum cryptography due by year end."
+},
+{
+"d": "10 Dec",
+"t": "Burke says there is no single source behind the Woolworths, Australia Post and NAB attacks and that frontier AI can cut vulnerability discovery to minutes. Albanese says agencies see no sign of a state actor so far but rule nothing out."
+},
+{
+"d": "10 Dec",
+"t": "ASD issues warning on actively exploited Microsoft .NET Framework flaw. Privacy Act small-business exemption removal takes effect."
+},
+{
+"d": "10 Dec",
+"t": "Burke says the ASD has significant information on the hackers' identities but is keeping it back for strategic reasons. Albanese says he will raise AI-assisted hacking at the G20 summit next week."
+},
+{
+"d": "11 Dec",
+"t": "Queensland's security cabinet meets over the Justice Department attack, which the state blames on phishing and human error."
+},
+{
+"d": "11 Dec",
+"t": "Treasurer Jim Chalmers says the attacks will weigh on confidence and the economy, are becoming more automated and frequent, and come from several actors at once, possibly a mix of state and non-state."
+},
+{
+"d": "11 Dec",
+"t": "Albanese, Burke and ASD chief Abigail Bradshaw brief the nation: the response is treated as a matter of national significance, ASD is working with Five Eyes partners, and organisations are urged to cut internet exposure, segregate networks, share indicators of compromise and report unusual activity to the ACSC. Albanese will press AI company heads at the G20 in Florida."
+},
+{
+"d": "11 Dec",
+"t": "Microsoft ships an emergency fix for a second actively exploited IIS flaw (CVE-2026-105519); CISA lists it as exploited."
+},
+{
+"d": "11 Dec",
+"t": "Albanese says a new tranche of privacy laws will come in the new year, aimed at collecting less data, deleting data that is no longer needed (including time limits for destroying it) and reducing harm from breaches."
+},
+{
+"d": "11 Dec",
+"t": "ASD chief Abigail Bradshaw says attacks are now being reported about every six minutes. ASD warns businesses about scammers posing as IT support on Microsoft Teams to get remote access, which it says is separate from the major incidents."
+}
+],
+"incidents": [
+{
+"id": "woolworths",
+"org": "Woolworths Group",
+"sector": "Retail",
+"detected": "2026-12-03",
+"disclosed": "2026-12-04",
+"status": "down",
+"conf": "Confirmed",
+"sum": "Cyber criminals got into the customer database; a second, wider intrusion was found on 8 Dec and online operations were shut down.",
+"affected": "~14 million records",
+"n": 14000000,
+"data": "Names, dates of birth, addresses, emails, phone numbers, Everyday Rewards card numbers. Not cards, bank details or passwords.",
+"actor": "Not identified. Forum seller KrimCo is offering 10.3M records it says are Woolworths' for US$100–200k (unverified). No ransom demand received.",
+"systems": "Online shopping, apps and Everyday Rewards offline across Woolworths (AU/NZ), BIG W and Milkrun; Direct to Boot and delivery unavailable; gift cards not accepted; online orders refunded. Stores open and stock still reaching them, per the National Cyber Security Coordinator; the PM says supply is adequate, Coles has stepped in where needed and people should not panic-buy. The Victorian Farmers Federation says Woolworths has not been placing fruit and vegetable orders with growers. Still offline on the afternoon of 11 Dec, the fourth day, with no restore timeframe. Shares fell about 7% over the week.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"Woolworths",
+"https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+],
+[
+"ABC live 11 Dec",
+"https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496"
+],
+[
+"Reuters via Yahoo",
+"https://www.yahoo.com/news/articles/australian-government-says-wave-cyberattacks-005513001.html"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+],
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "auspost",
+"org": "Australia Post",
+"sector": "Transport & logistics",
+"detected": "2026-12-04",
+"disclosed": "2026-12-08",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "An unauthorised party accessed customer and staff data. Government says the threat has been shut down and is examining the four-day gap between detection and disclosure.",
+"affected": "~5 million customers + 335,000 current and former staff (some reports say ~388,000)",
+"n": 5335000,
+"data": "Customers: names, addresses, emails. Staff: contact details, date of birth, employment details, sometimes salary and super fund. No banking, card, TFN, passport or licence data.",
+"actor": "Not identified. No ransom demand.",
+"systems": "Contained. The attacker reached two pre-production test environments, not core production systems, so parcel, mail and post office services ran normally. Detected through Australia Post's own monitoring alerts. Some customers report suspicious transactions since the breach (link unconfirmed). Helplines: customers 1800 867 025, staff 1800 867 019 (weekdays 9–5 AEDT).",
+"cause": "Entry route still not disclosed, but Australia Post says the attacker got into two test environments outside its core systems: one used to test APIs before they go live, which held real customer data, and one used for payroll remediation work. Test copies of live data are a common weak point because they are often less tightly guarded than production. Because real names, addresses and emails were taken, expect convincing parcel-delivery and 'account fix' scams: verify any contact through Australia Post's official channels and turn on multi-factor authentication for email and banking.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"iTnews 10 Dec",
+"https://www.itnews.com.au/news/australia-post-reveals-threat-actor-hit-two-test-environments-631031"
+],
+[
+"ABC 9 Dec",
+"https://www.abc.net.au/news/2026-12-09/woolworths-australia-post-data-breach-asx-markets-live-updates/107477420"
+],
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"Australia Post notice",
+"https://auspost.com.au/cybersecurityincident"
+],
+[
+"OzTechWatch",
+"https://oztechwatch.com/cyberwatch/"
+]
+]
+},
+{
+"id": "nab",
+"org": "National Australia Bank",
+"sector": "Banking",
+"detected": "2026-12-09",
+"disclosed": "2026-12-09",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Internet banking, the NAB app and NAB Connect knocked offline for two to three hours from about 4:45pm AEDT.",
+"affected": "Service outage only; no data taken",
+"n": 0,
+"data": "None. NAB says no evidence accounts or data were compromised.",
+"actor": "Not identified.",
+"systems": "Restored the same evening. Two other big-four banks reportedly fended off similar attacks on 10 Dec.",
+"cause": "Distributed denial of service (DDoS): attackers flooded NAB's public-facing banking services with junk traffic until they could not answer real customers. This is an availability attack, not a break-in, which is why NAB stresses no data was stolen. Banks counter it with upstream traffic scrubbing and extra capacity; CBA says it has added DDoS capacity over the past year.",
+"vec": [
+"DDoS"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+]
+]
+},
+{
+"id": "monashivf",
+"org": "Monash IVF",
+"sector": "Health",
+"detected": "2026-12-01",
+"disclosed": "2026-12-04",
+"status": "operating",
+"conf": "Confirmed · ransom threat",
+"sum": "Patient health and treatment information copied on 1–2 Dec. Hackers threaten to publish it at 9am AEDT Sunday 13 Dec unless paid.",
+"affected": "Not disclosed; attackers claim 18,395 client IDs; 53 patients had financial info affected",
+"n": 0,
+"data": "Health and treatment information, names, contact details, dates of birth, Medicare numbers, some bank account and card details. Attackers also claim pregnancy results and donor information.",
+"actor": "2027 Dataleaks (claims unverified). Says it hit at least 10 other health and aged care providers.",
+"systems": "Clinics, labs and day hospitals operating normally. Stored embryos, eggs and sperm unaffected: cryo tanks are not internet-connected.",
+"cause": "Two separate entry points. (1) Social engineering: staff were tricked into granting access, which reached clinical auditing files held apart from the main patient systems. (2) A vulnerability in the public website exposed data people had submitted through online enquiry forms. Support line 1800 628 533.",
+"vec": [
+"Social engineering",
+"Software vulnerability"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+],
+[
+"iTWire",
+"https://itwire.com/business-it-news/security/doordash-said-hackers-used-ai-tools-to-grab-customers-details-as-australias-week-of-breaches-kept-growing"
+]
+]
+},
+{
+"id": "bunnings",
+"org": "Bunnings (Wesfarmers)",
+"sector": "Retail",
+"detected": "2026-12-09",
+"disclosed": "2026-12-10",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "A cyber criminal used a system vulnerability to reach customer and supplier details; Wesfarmers told the ASX late on 10 Dec.",
+"affected": "~70,000 customer and supplier records",
+"n": 70000,
+"data": "Names, emails, some phone numbers. Not cards, dates of birth, transaction history or passwords.",
+"actor": "Not identified.",
+"systems": "Website online, stores trading normally.",
+"cause": "Attacker exploited a vulnerability in a Bunnings system. Which system, and whether it is the actively exploited .NET flaw, has not been said.",
+"vec": [
+"Software vulnerability"
+],
+"src": [
+[
+"IronSights tracker",
+"https://ironsights.com.au/australian-data-breach-tracker"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+]
+]
+},
+{
+"id": "4wd",
+"org": "4WD Supacentre (Adventure Kings)",
+"sector": "Retail",
+"detected": "2026-12-07",
+"disclosed": "2026-12-09",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Attackers altered the online store; card details typed at checkout from 30 Nov to 9 Dec may have been captured.",
+"affected": "Not disclosed (online shoppers 30 Nov–9 Dec)",
+"n": 0,
+"data": "Card details, names, postal and email addresses, phone numbers.",
+"actor": "Not identified.",
+"systems": "Old e-commerce site taken offline; replacement site on a new platform live from 10 Dec. Stores and call centre kept trading.",
+"cause": "Unauthorised changes to the website code, consistent with web skimming (Magecart-style): injected script copies what shoppers type into the checkout form and sends it to the attacker. The company never stored card numbers itself, so the theft happened in the shopper's browser. Anyone who bought online in that window should cancel the card. Helpline 1800 840 291.",
+"vec": [
+"Web skimming"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+]
+},
+{
+"id": "doordash",
+"org": "DoorDash",
+"sector": "Delivery platform",
+"detected": "2026-11-25",
+"disclosed": "2026-12-03",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Attackers sat in DoorDash systems from 22 Oct to 25 Nov, taking user details in the US, Canada, Australia and New Zealand.",
+"affected": "Not disclosed by DoorDash; one report puts it at up to 274 million globally (unconfirmed)",
+"n": 0,
+"data": "Names, emails, phone numbers, delivery addresses and drop-off locations. Not passwords or cards.",
+"actor": "Not identified.",
+"systems": "Access shut down and vulnerability patched.",
+"cause": "DoorDash says attackers used automated AI tools to find and exploit a vulnerability in its systems, the clearest confirmed case of AI-driven intrusion in this wave. It has not named the flaw or the tools. It is expanding its own AI-based vulnerability scanning in response.",
+"vec": [
+"Software vulnerability",
+"AI-automated"
+],
+"src": [
+[
+"BleepingComputer",
+"https://bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack"
+],
+[
+"Cyber Daily",
+"https://www.cyberdaily.au/security/14534-bad-delivery-doordash-confirms-ai-powered-cyber-attack"
+],
+[
+"The Nightly list",
+"https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109"
+]
+]
+},
+{
+"id": "megaport",
+"org": "Megaport (Latitude.sh)",
+"sector": "Technology",
+"detected": "2026-12-08",
+"disclosed": "2026-12-08",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "ASX-listed Megaport halted trading over an incident at its Latitude.sh cloud computing unit.",
+"affected": "Limited customer details",
+"n": 0,
+"data": "Back-office database with limited customer details.",
+"actor": "Not identified.",
+"systems": "Latitude.sh unit impacted: five servers reported compromised. Megaport core network unaffected. Some Latitude.sh users claim cryptocurrency was drained (one claims nearly US$1M); not confirmed by the company.",
+"cause": "Compromise of servers in the Latitude.sh compute business. How attackers got in has not been said.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker"
+],
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"The Nightly list",
+"https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109"
+]
+]
+},
+{
+"id": "endeavour",
+"org": "Endeavour Group (Dan Murphy's, BWS)",
+"sector": "Retail",
+"detected": "2026-12-02",
+"disclosed": "2026-12-03",
+"status": "disrupted",
+"conf": "Confirmed",
+"sum": "Unauthorised access to the My Dan's membership platform; separately hit by Woolworths' shutdown of shared systems.",
+"affected": "~27,500 My Dan's members (under 0.5%)",
+"n": 27500,
+"data": "Names, emails, phone numbers, dates of birth. Not payment details or passwords.",
+"actor": "Not identified.",
+"systems": "Stores and hotels trading. BWS and Dan Murphy's online ordering disrupted by shared systems with Woolworths.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+]
+},
+{
+"id": "mcphersons",
+"org": "McPherson's",
+"sector": "Consumer goods",
+"detected": "2026-12-09",
+"disclosed": "2026-12-10",
+"status": "disrupted",
+"conf": "Confirmed",
+"sum": "Attack stopped the beauty and health group fulfilling orders across Manicare, Swisspers and Lady Jayne.",
+"affected": "Not yet known",
+"n": 0,
+"data": "Not yet confirmed.",
+"actor": "Not identified.",
+"systems": "Contained, but order fulfilment disrupted. Financial impact not yet determined.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+],
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "agd",
+"org": "Attorney-General's Department (Family Dispute Resolution register)",
+"sector": "Government",
+"detected": "",
+"disclosed": "2026-12-11",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Someone gained unauthorised access to personal details on the federal register of family dispute resolution practitioners, the mediators who help separating families. Family law workers were told to review their personal safety arrangements.",
+"affected": "A small group of the roughly 2,500 registered practitioners confirmed; others who may be affected are being notified",
+"n": 0,
+"data": "Practitioners' full names (including any pseudonyms), gender, email addresses, phone numbers, home addresses and dates of birth. No client information. No financial records. No sign identity documents were accessed.",
+"actor": "Not identified.",
+"systems": "Contained and the weakness fixed; investigation continuing. The department has apologised and is contacting affected practitioners and offering support.",
+"cause": "The department says an unauthorised party used a vulnerability to reach the register, which is public-facing; the flaw has been identified and fixed but not named. Because home addresses of people who work in family law and domestic violence matters were exposed, the main risk is to their physical safety, which is why they were urged to review safety arrangements.",
+"vec": [
+"Software vulnerability"
+],
+"src": [
+[
+"iTnews",
+"https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056"
+],
+[
+"ABC live 11 Dec",
+"https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496"
+],
+[
+"Women's Agenda",
+"https://womensagenda.com.au/latest/eds-blog/review-safety-arrangements-family-law-workers-warned-after-attorney-generals-department-hacked/"
+],
+[
+"Aus Cyber Security Magazine",
+"https://australiancybersecuritymagazine.com.au/attorney-generals-department-confirms-cyber-breach-of-family-dispute-resolution-register/"
+],
+[
+"ABC briefing 11 Dec",
+"https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198"
+]
+]
+},
+{
+"id": "qldjustice",
+"org": "Queensland Department of Justice",
+"sector": "Government",
+"detected": "2026-12-10",
+"disclosed": "2026-12-10",
+"status": "unclear",
+"conf": "Under investigation",
+"sum": "Confirmed on the evening of 10 Dec after social media rumours; the minister says it began with a phishing scam and human error. Early signs a malicious actor obtained government information.",
+"affected": "Not known",
+"n": 0,
+"data": "Government information (not specified).",
+"actor": "Not identified.",
+"systems": "Under investigation; officials worked overnight to establish what was accessed. State security cabinet meeting on 11 Dec. Department of Education website taken down for maintenance; other state sites may blip while Microsoft patches are applied.",
+"cause": "Phishing and human error, according to Customer Services Minister Steve Minnikin, who says it was not a breach of the systems themselves: a staff member was tricked, most likely into handing over login access. The department covers courts, Births Deaths and Marriages, Fair Trading, Blue Card Services and Victim Assist, but which areas' data was reached has not been said. The government says there is no evidence of a link to the actively exploited Microsoft .NET flaw. Treat any unexpected email or call claiming to be from a Queensland justice agency with caution.",
+"vec": [
+"Social engineering"
+],
+"src": [
+[
+"ABC 11 Dec",
+"https://www.abc.net.au/news/2026-12-11/qld-department-of-justice-cyber-attack/107487414"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+],
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "cabrini",
+"org": "Cabrini Health",
+"sector": "Health",
+"detected": "2026-12-03",
+"disclosed": "2026-12-03",
+"status": "operating",
+"conf": "Confirmed · extortion claimed",
+"sum": "Malicious incident shut down on 3 Dec; on 8 Dec Cabrini confirmed one administrative staff account had been accessed.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Mainly business and administrative information; limited patient information.",
+"actor": "2027 Dataleaks claims it (unverified), saying it holds tens of thousands of FY2018–19 patient encounter rows and emergency contacts. Ransom deadline passed early Fri 11 Dec (AEDT); BreachNews reports the listing already marked as published (unverified).",
+"systems": "No impact on clinical systems.",
+"cause": "Compromise of a single administrative staff account. How the account was taken over (phishing, reused password, etc.) has not been said.",
+"vec": [
+"Account compromise"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+],
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+],
+[
+"BreachNews",
+"https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/"
+]
+]
+},
+{
+"id": "albury",
+"org": "Albury Wodonga Health",
+"sector": "Health",
+"detected": "2026-12-01",
+"disclosed": "2026-12-03",
+"status": "unclear",
+"conf": "Under investigation",
+"sum": "Public health service investigating unauthorised access to internal and patient information.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Internal and patient information (not specified).",
+"actor": "2027 Dataleaks claims it (unverified), saying it holds pathology rows for about 16,500 patients. Ransom deadline passed early Fri 11 Dec (AEDT); BreachNews reports the listing already marked as published (unverified).",
+"systems": "Investigation continuing; services operating.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+],
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+],
+[
+"BreachNews",
+"https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/"
+]
+]
+},
+{
+"id": "regis",
+"org": "Regis Healthcare",
+"sector": "Aged care",
+"detected": "2026-12-01",
+"disclosed": "2026-12-04",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Aged care operator told the ASX of a cyber incident found on 1 Dec.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Limited employee, resident and visitor data. No clinical, identity or government ID data, per Regis.",
+"actor": "2027 Dataleaks claims it (unverified) and says it has published employee IDs, payroll and resident records. Ransom deadline passed early Fri 11 Dec (AEDT); BreachNews reports the listing already marked as published (unverified).",
+"systems": "Care operations continuing.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+],
+[
+"BreachNews",
+"https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/"
+]
+]
+},
+{
+"id": "estia",
+"org": "Estia Health",
+"sector": "Aged care",
+"detected": "",
+"disclosed": "2026-12-06",
+"status": "operating",
+"conf": "Claimed · being assessed",
+"sum": "An unauthorised party claims to hold company files; Estia is assessing the extent.",
+"affected": "~15,000 files (attacker claim)",
+"n": 0,
+"data": "Claimed to include sensitive patient records and financial information.",
+"actor": "2027 Dataleaks (claim). Says it will publish the files by 14 Dec.",
+"systems": "Care operations continuing.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+],
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+]
+]
+},
+{
+"id": "4cyte",
+"org": "4Cyte Pathology",
+"sector": "Health",
+"detected": "",
+"disclosed": "2026-12-07",
+"status": "operating",
+"conf": "Contained",
+"sum": "Listed on a leak site; 4Cyte says a single device was affected.",
+"affected": "Possibly some staff records",
+"n": 0,
+"data": "Attacker claims staff records and lab request and test data. 4Cyte says no evidence patient results were accessed.",
+"actor": "2027 Dataleaks. Ransom deadline passed early Fri 11 Dec (AEDT); BreachNews reports the listing already marked as published (unverified).",
+"systems": "Contained.",
+"cause": "Compromise of a single device; how it was reached has not been said.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker"
+],
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+],
+[
+"BreachNews",
+"https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/"
+]
+]
+},
+{
+"id": "everlight",
+"org": "Everlight Radiology",
+"sector": "Health",
+"detected": "",
+"disclosed": "2026-12-07",
+"status": "unclear",
+"conf": "Claim only (leak site)",
+"sum": "Teleradiology provider with Australian operations listed by 2027 Dataleaks on 7 Dec; ABC reported it among the group's Australian health targets on 10 Dec.",
+"affected": "Not known; attacker claims about 4,800 imaging identifiers",
+"n": 0,
+"data": "Attacker claims imaging accession identifiers, patient report and referral emails, and governance records (unverified).",
+"actor": "2027 Dataleaks (claim, unverified). Leak listing marked as published; ransom deadline was 8am AEDT Fri 11 Dec.",
+"systems": "No public statement found from Everlight.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"ransomware.live",
+"https://www.ransomware.live/id/RXZlcmxpZ2h0IFJhZGlvbG9neUAyMDI3IERhdGFsZWFrcw"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/monash-ivf-hacker-threatens-data-release/107484078"
+],
+[
+"BreachNews",
+"https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/"
+]
+]
+},
+{
+"id": "forhealth",
+"org": "ForHealth Group",
+"sector": "Health",
+"detected": "2026-12-08",
+"disclosed": "2026-12-09",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Medical and dental clinic group says some personal information was accessed; the extent is still under investigation.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Some personal information.",
+"actor": "2027 Dataleaks listed it (unverified), claiming about 111,664 centre and patient ID pairs plus immunisation, dementia-screening and workforce records. Ransom deadline passed early Fri 11 Dec (AEDT); BreachNews reports the listing already marked as published (unverified).",
+"systems": "Clinics open.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+],
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+],
+[
+"BreachNews",
+"https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/"
+]
+]
+},
+{
+"id": "mindlchs",
+"org": "Mind Australia; Latrobe Community Health Service",
+"sector": "Health",
+"detected": "",
+"disclosed": "2026-12-09",
+"status": "operating",
+"conf": "Acknowledged",
+"sum": "Both listed by 2027 Dataleaks and have acknowledged incidents.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Not disclosed.",
+"actor": "2027 Dataleaks (unverified), claiming client records and Latrobe payroll files covering 1,605 employee IDs. Ransom deadline passed early Fri 11 Dec (AEDT); BreachNews reports the listing already marked as published (unverified).",
+"systems": "Care operations continuing. Latrobe Community Health says the incident is contained and services unaffected while it assesses exposure.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+],
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+],
+[
+"BreachNews",
+"https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/"
+]
+]
+},
+{
+"id": "petsure",
+"org": "PetSure",
+"sector": "Insurance",
+"detected": "2026-12-02",
+"disclosed": "2026-12-05",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Pet insurance administrator says attackers reached cloud storage behind its customer portal.",
+"affected": "Limited number of customers",
+"n": 0,
+"data": "Mostly names and contact details.",
+"actor": "Not identified.",
+"systems": "Not stated.",
+"cause": "Unauthorised access to the cloud storage that sits behind the customer portal. Whether through misconfiguration or stolen credentials has not been said.",
+"vec": [
+"Cloud storage access"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+]
+},
+{
+"id": "crown",
+"org": "Crown Resorts",
+"sector": "Hospitality",
+"detected": "",
+"disclosed": "2026-12-03",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Crown Rewards members exposed through a breach at a third-party provider.",
+"affected": "~10,000 Crown Rewards members",
+"n": 10000,
+"data": "Member details (not specified).",
+"actor": "Not identified.",
+"systems": "Crown systems not reported affected.",
+"cause": "Breach at an outside provider holding Crown Rewards data, not Crown's own systems.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+]
+]
+},
+{
+"id": "village",
+"org": "Village Roadshow Theme Parks",
+"sector": "Hospitality",
+"detected": "2026-11-22",
+"disclosed": "2026-12-04",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Online ticket buyers' details exposed through ticketing provider Accesso; access began around 22 Nov.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Contact details and some ticket barcodes. No payment details.",
+"actor": "Not identified.",
+"systems": "Parks operating.",
+"cause": "Compromise of the third-party ticketing platform Accesso, which sells tickets on the parks' behalf.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+]
+},
+{
+"id": "sealife",
+"org": "SEA LIFE Melbourne Aquarium",
+"sector": "Hospitality",
+"detected": "2026-11-14",
+"disclosed": "2026-12-04",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Annual pass holders emailed about a breach at a booking provider the operator knew of from 14 Nov.",
+"affected": "Annual pass holders (number not given)",
+"n": 0,
+"data": "Pass holder contact details; some ticket barcodes.",
+"actor": "Not identified.",
+"systems": "Aquarium operating.",
+"cause": "Breach at a third-party booking provider.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+]
+},
+{
+"id": "tfe",
+"org": "TFE Hotels (Adina, Vibe, Hotel Kurrajong)",
+"sector": "Hospitality",
+"detected": "2026-12-07",
+"disclosed": "2026-12-07",
+"status": "disrupted",
+"conf": "Confirmed",
+"sum": "Guest reservation and contact details accessed through a third-party platform.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Guest names, contact details, stay dates and booking references. No bank, card or ID details.",
+"actor": "Not identified.",
+"systems": "Contained; Adina says internal systems were not affected. Guest app access was temporarily restricted.",
+"cause": "Breach of a third-party reservations platform. Separately, hotel guests industry-wide are being targeted by fake WhatsApp messages posing as hotels.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"IronSights tracker",
+"https://ironsights.com.au/australian-data-breach-tracker"
+],
+[
+"ABC live 11 Dec",
+"https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496"
+],
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+],
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+]
+]
+},
+{
+"id": "boost",
+"org": "Boost Juice (Retail Zoo)",
+"sector": "Retail",
+"detected": "",
+"disclosed": "2026-12-10",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Vibe Rewards loyalty members' profiles exposed via an outside provider.",
+"affected": "~15,000 Vibe Rewards members",
+"n": 15000,
+"data": "Names, dates of birth, gender, mobiles, emails, postcodes. No financial details or passwords.",
+"actor": "Not identified.",
+"systems": "Vibe Rewards operating normally.",
+"cause": "Incident at an unnamed third-party provider.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "jbhifi",
+"org": "JB Hi-Fi and Officeworks",
+"sector": "Retail",
+"detected": "",
+"disclosed": "2026-12-09",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Both caught up in a breach at a shared product-review partner; JB Hi-Fi also had unauthorised activity on its Commercial and Education portal.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Contact details; partial payment info on the JB portal. No full card numbers or security codes.",
+"actor": "Not identified.",
+"systems": "Stores and sites operating.",
+"cause": "Two supplier routes: a compromised third-party product-review service used by both retailers, and a hosting provider running JB Hi-Fi's business portal.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "abnormal",
+"org": "The Abnormal Beauty Company (The Ordinary)",
+"sector": "Retail",
+"detected": "2026-11-24",
+"disclosed": "2026-12-10",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Customer data exposed through review platform Bazaarvoice in a breach on 24 Nov.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Names, emails, IP addresses and other details.",
+"actor": "Not identified.",
+"systems": "Operating.",
+"cause": "Breach at third-party review provider Bazaarvoice.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+]
+]
+},
+{
+"id": "blackdog",
+"org": "Black Dog Institute",
+"sector": "Charity / research",
+"detected": "",
+"disclosed": "2026-12-10",
+"status": "unclear",
+"conf": "Confirmed",
+"sum": "Mental health research charity told donors their details were affected and advised them to cancel bank cards.",
+"affected": "Donors (number not given)",
+"n": 0,
+"data": "Donor details, possibly including card data.",
+"actor": "Not identified.",
+"systems": "Not stated.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "jcu",
+"org": "James Cook University",
+"sector": "Education",
+"detected": "2026-11-24",
+"disclosed": "2026-12-10",
+"status": "unclear",
+"conf": "Confirmed",
+"sum": "A breach of its Singapore campus systems on 24 November exposed data of current and former Singapore students.",
+"affected": "Singapore campus students (number not given)",
+"n": 0,
+"data": "Names, contact details, home addresses and ID information of Singapore campus students. Not Australian-campus students.",
+"actor": "Not identified.",
+"systems": "Contained; forensic investigation under way. Australian students not affected.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights tracker",
+"https://ironsights.com.au/australian-data-breach-tracker"
+],
+[
+"ABC live 11 Dec",
+"https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496"
+],
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "rab",
+"org": "Regional Australia Bank",
+"sector": "Banking",
+"detected": "2026-12-09",
+"disclosed": "2026-12-10",
+"status": "operating",
+"conf": "Confirmed · investigating",
+"sum": "Customer-owned bank in Armidale, NSW, is investigating a breach it identified on 9 Dec. Contact, account and past transaction details may be involved.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Possibly contact details, account details and historical transaction details. Not core banking, internet banking or the app, which were not compromised.",
+"actor": "Not identified.",
+"systems": "Core banking, internet banking and app not compromised. The bank has tightened security requirements for online and mobile banking.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"ABC live 11 Dec",
+"https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496"
+],
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "maytronics",
+"org": "Maytronics Australia",
+"sector": "Retail",
+"detected": "",
+"disclosed": "2026-12-09",
+"status": "unclear",
+"conf": "Reported",
+"sum": "Pool equipment maker reported among December incidents; no details released.",
+"affected": "Not disclosed",
+"n": 0,
+"data": "Not disclosed.",
+"actor": "Not identified.",
+"systems": "Not stated.",
+"cause": "",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"techAU",
+"https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "chemist",
+"org": "Chemist Warehouse (precautionary)",
+"sector": "Retail",
+"detected": "",
+"disclosed": "2026-12-10",
+"status": "disrupted",
+"conf": "No breach reported",
+"sum": "Website taken offline on 10 Dec as a precaution, not because of a confirmed breach.",
+"affected": "None reported",
+"n": 0,
+"data": "None reported.",
+"actor": "—",
+"systems": "Website offline as a precaution on 10 Dec.",
+"cause": "",
+"vec": [
+"Precautionary"
+],
+"src": [
+[
+"ABC 10 Dec",
+"https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"
+]
+]
+},
+{
+"id": "ozbeanz",
+"org": "ozBeanz (Gold Coast hosting provider)",
+"sector": "Technology",
+"disclosed": "2026-12-04",
+"detected": "2026-12-02",
+"status": "unclear",
+"conf": "Claim only (leak site)",
+"sum": "Brisbane-founded cloud and web hosting provider for small businesses listed by ransomware group The Gentlemen; its websites were offline when reported.",
+"affected": "Not known; downstream SME customers may be affected",
+"data": "Not disclosed.",
+"actor": "The Gentlemen ransomware group (claim, no evidence published).",
+"systems": "Company websites offline at time of reporting.",
+"cause": "Ransomware claim; entry route not known. A hosting provider breach can expose every small business it hosts.",
+"vec": [
+"Ransomware"
+],
+"src": [
+[
+"ransomware.live",
+"https://www.ransomware.live/id/b3pCZWFueiBQdHkgTHRkQHRoZWdlbnRsZW1lbg"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+],
+"n": 0
+},
+{
+"id": "dec-claims",
+"org": "Other ransomware leak-site claims (December)",
+"sector": "Various",
+"disclosed": "2026-12-05",
+"status": "unclear",
+"conf": "Claims only",
+"sum": "Smaller Australian businesses listed on ransomware and extortion leak sites, none confirmed: Progas (LPG parts, VIC) and Pascon Group (Melbourne home builder) by M3RX on 4 Dec; Zamsky Yao Chartered Accountants (VIC) by Qilin on 5 Dec; Arnold Thomas & Becker and Velocity Trade by 2027 Dataleaks on 6 Dec; auto parts retailer Repco (AU/NZ) by N0n on 7 Dec, with the listing referencing shopper search sessions; Langdon Ingredients (H.J. Langdon & Co, food ingredients) by Aurora on 8 Dec.",
+"affected": "Not known",
+"data": "Mostly no stolen data published yet; Repco listing hints at website search/session data (unverified).",
+"actor": "M3RX; Qilin; 2027 Dataleaks; N0n; Aurora. All claims unverified.",
+"systems": "Not stated.",
+"cause": "",
+"vec": [
+"Ransomware"
+],
+"src": [
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+],
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+]
+],
+"detected": "",
+"n": 0
+},
+{
+"id": "flightcentre",
+"org": "Flight Centre Travel Group",
+"sector": "Travel",
+"detected": "2026-11-26",
+"disclosed": "2026-11-26",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Unknown persons accessed a third-party accommodation booking system used by Flight Centre, Travel Associates, Cruiseabout and some independent agents.",
+"affected": "~500,000 customer names (CEO estimate)",
+"n": 500000,
+"data": "Mostly names and basic travel/booking records; a small share include passport numbers, emails, phones, dates of birth, and health or mobility information.",
+"actor": "Not identified.",
+"systems": "Flight and corporate bookings unaffected (separate systems); existing accommodation bookings continue.",
+"cause": "Supply-chain breach: attackers got into an overseas accommodation booking platform (vendor not named) that stores bookings from several travel brands, so one break-in exposed all of them. Response included rotating the vendor's authentication keys and credentials, extra monitoring, and Mandiant on incident response. Passport Office says an exposed passport number does not invalidate the passport, but watch for booking-themed scam calls.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"Information Age",
+"https://ia.acs.org.au/article/2026/flight-centre-investigates-massive-data-breach.html"
+],
+[
+"Cyber Daily",
+"https://cyberdaily.au/security/14501-hacked-flight-centre-travel-group-discloses-data-breach-significant-number-of-customers-impacted"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+]
+},
+{
+"id": "optimizely",
+"org": "Optimizely supply-chain attack (Vodafone AU, HSBC AU, Rest Super and others)",
+"sector": "Technology",
+"detected": "2026-11-16",
+"disclosed": "2026-11-17",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Attackers hijacked a website-testing service to inject card-skimming and crypto-stealing code into 178 organisations' sites, nine with Australian domains, for about 17 hours on 16–17 Nov.",
+"affected": "Visitors to affected sites during the window (number unknown)",
+"data": "Payment card details typed into checkouts, browser cookies, crypto wallet transactions. Attacker wallets received about US$7,040.",
+"actor": "Not identified.",
+"systems": "Malicious code removed; Optimizely issued a security update.",
+"cause": "Abuse of a flaw in Optimizely Web Experimentation (reportedly via its account signup). The tool loads a script on customer pages so marketers can A/B test; attackers altered that script, so every site using it served their JavaScript: a card skimmer, a crypto-wallet redirector and iPhone-targeted payloads. Australian sites named include Vodafone Australia, HSBC Australia, Rest Super, TPG Telecom, Betashares and O'Brien Glass. Card-skimming means the theft happened in the shopper's browser; anyone who paid on those sites on 16–17 Nov should watch statements.",
+"vec": [
+"Third-party supplier",
+"Web skimming",
+"Software vulnerability"
+],
+"src": [
+[
+"iTnews",
+"https://www.itnews.com.au/news/hijacked-website-testing-tool-plants-card-skimmer-on-australian-brands-sites-630407"
+],
+[
+"ChannelNews",
+"https://www.channelnews.com.au/australian-telcos-super-fund-and-hsbc-caught-up-in-optimizely-hack-targeting-crypto-cards-and-iphones/"
+],
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+],
+"n": 0
+},
+{
+"id": "peninsula",
+"org": "Peninsula Energy (Lance uranium project, US)",
+"sector": "Energy / mining",
+"detected": "2026-11-20",
+"disclosed": "2026-11-25",
+"status": "disrupted",
+"conf": "Confirmed",
+"sum": "ASX-listed uranium producer shut down its Wyoming mine after attackers hit plant and wellfield control systems.",
+"affected": "Operations only; no evidence of data theft",
+"data": "None found so far.",
+"actor": "Not identified.",
+"systems": "Operating software restored from backups; staged restart of wellfield extraction expected within days. Corporate systems in the US and Australia unaffected.",
+"cause": "Attack on operational technology: the operating software for the central processing plant and wellfield control systems was compromised. The entry route and whether ransomware was used have not been disclosed. Recovery from offline backups is what enabled the restart.",
+"vec": [
+"OT / control systems"
+],
+"src": [
+[
+"World Nuclear News",
+"https://world-nuclear-news.org/articles/lance-restarts-operations-as-cybersecurity-incident-contained"
+],
+[
+"The Register",
+"https://www.theregister.com/a/5312323"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+],
+"n": 0
+},
+{
+"id": "coles",
+"org": "Coles Group",
+"sector": "Retail",
+"detected": "",
+"disclosed": "2026-11-16",
+"status": "operating",
+"conf": "Confirmed incident, no data loss found",
+"sum": "Coles told the ASX it was investigating a cyber security incident and had brought in external specialists.",
+"affected": "No evidence customer, team or supplier data accessed",
+"data": "None found.",
+"actor": "Not identified.",
+"systems": "Stores and online operating.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"Privacy Pros",
+"https://privacypros.com.au/privacy-hub/articles/data-breach-australia-what-to-do-2026/"
+]
+],
+"n": 0,
+"cause": ""
+},
+{
+"id": "wish",
+"org": "Woolworths WISH e-gift cards",
+"sector": "Retail",
+"detected": "",
+"disclosed": "2026-11-16",
+"status": "unclear",
+"conf": "Under investigation",
+"sum": "Dozens of customers had digital WISH gift card balances drained by transactions they didn't make.",
+"affected": "Dozens of customers",
+"data": "Gift card balances.",
+"actor": "Not identified.",
+"systems": "Not stated.",
+"cause": "Not confirmed. Gratifii disclosed an industry-wide incident affecting gift card companies the same day.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+],
+"n": 0
+},
+{
+"id": "gratifii",
+"org": "Gratifii (Gratifii Connect)",
+"sector": "Technology",
+"detected": "",
+"disclosed": "2026-11-16",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Loyalty and rewards tech firm says an industry-wide cyber incident affecting gift card companies hit Gratifii Connect.",
+"affected": "No customer or client data accessed, per company",
+"data": "None reported.",
+"actor": "Not identified.",
+"systems": "Not stated.",
+"cause": "Part of an industry-wide incident across gift card providers; specifics not released.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+],
+"n": 0
+},
+{
+"id": "cabcharge",
+"org": "Cabcharge",
+"sector": "Transport",
+"detected": "2026-11-03",
+"disclosed": "2026-11-18",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Threat actor accessed a supplier-managed website content management system holding older account records.",
+"affected": "Some account applicants and cancelled cardholders (pre-Nov 2022 records)",
+"data": "Personal information varying by person. No card or financial data.",
+"actor": "Not identified.",
+"systems": "Access contained 3 Nov; affected people emailed 12 Nov.",
+"cause": "Vulnerability in a CMS run by a third-party web supplier, which still held records from before November 2022. Lesson: old data kept on a supplier's website system became the exposure.",
+"vec": [
+"Third-party supplier",
+"Software vulnerability"
+],
+"src": [
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+],
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+],
+"n": 0
+},
+{
+"id": "bell",
+"org": "Bell Financial Group",
+"sector": "Financial services",
+"detected": "",
+"disclosed": "2026-11-20",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Unauthorised access to a limited number of IT systems; some client data likely accessed.",
+"affected": "Not disclosed",
+"data": "Names, trading account numbers, tax file numbers, addresses, phone numbers (as reported).",
+"actor": "Not identified.",
+"systems": "Access contained.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"The Nightly list",
+"https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+],
+"n": 0,
+"cause": ""
+},
+{
+"id": "kinatico",
+"org": "Kinatico (Cited platform)",
+"sector": "Technology",
+"detected": "",
+"disclosed": "2026-11-27",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Screening and compliance firm found external AI agent activity on its legacy Cited platform.",
+"affected": "Up to 320 people",
+"n": 320,
+"data": "Name, gender, date and place of birth, address, passport or licence numbers, employer details.",
+"actor": "Not identified.",
+"systems": "Not stated.",
+"cause": "An external AI agent accessed the legacy Cited platform: an automated agent, rather than a person, pulled the records. Another sign of AI-driven intrusions this season (see DoorDash).",
+"vec": [
+"AI-automated"
+],
+"src": [
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+],
+[
+"The Nightly list",
+"https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109"
+]
+]
+},
+{
+"id": "lornajane",
+"org": "Lorna Jane",
+"sector": "Retail",
+"detected": "",
+"disclosed": "2026-11-30",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Customers emailed that their details were accessed through an external provider.",
+"affected": "Not disclosed",
+"data": "Names, some contact details, online purchase history. No bank details.",
+"actor": "Not identified.",
+"systems": "Operating.",
+"cause": "Breach at an external service provider.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"The Nightly list",
+"https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109"
+]
+],
+"n": 0
+},
+{
+"id": "snowys",
+"org": "Snowys Camping Goods",
+"sector": "Retail",
+"detected": "2026-11-16",
+"disclosed": "2026-11-23",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Malicious code sat on the online store for six weeks, 5 Oct to 16 Nov.",
+"affected": "Online shoppers and account holders in that window",
+"data": "Checkout details, login details including passwords, names, emails, phones.",
+"actor": "Not identified.",
+"systems": "Code removed.",
+"cause": "Web skimming: injected code on the website captured what customers typed at checkout and login. Change your Snowys password and any reused passwords, and check card statements.",
+"vec": [
+"Web skimming"
+],
+"src": [
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+],
+[
+"The Nightly list",
+"https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109"
+]
+],
+"n": 0
+},
+{
+"id": "bookeasy",
+"org": "Bookeasy (national parks bookings)",
+"sector": "Technology",
+"detected": "",
+"disclosed": "2026-11-12",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Booking platform behind national parks camping permits in QLD, VIC and SA and WA visitor centres hit by unauthorised activity.",
+"affected": "Not disclosed",
+"data": "Emails, addresses, phone numbers.",
+"actor": "Not identified.",
+"systems": "Not stated.",
+"cause": "Unauthorised access to the shared booking platform; how not disclosed. A single supplier serving several state governments.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+],
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+],
+"n": 0
+},
+{
+"id": "vcaa",
+"org": "Victorian Curriculum and Assessment Authority",
+"sector": "Education / government",
+"detected": "",
+"disclosed": "2026-11-11",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Website hacked, defaced and taken down during VCE exams; hacker claimed to have stolen 2026 exam papers.",
+"affected": "Not known",
+"data": "Hacker claims exam papers; VCAA says no sign of this.",
+"actor": "DaggerElite (claimed).",
+"systems": "Website taken down, since restored.",
+"cause": "Website compromise and defacement; specific weakness not disclosed.",
+"vec": [
+"Website compromise"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+],
+"n": 0
+},
+{
+"id": "nswhealth",
+"org": "NSW Health (Oral Health Fee For Service website)",
+"sector": "Health / government",
+"detected": "2026-10-29",
+"disclosed": "2026-11-04",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Isolated server behind a dental scheme website breached; NSW Police investigating.",
+"affected": "No patient data compromised, per Cyber Security NSW",
+"data": "Not stated.",
+"actor": "Alias 'bytetobreach' claimed it.",
+"systems": "Server isolated.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+],
+"n": 0,
+"cause": ""
+},
+{
+"id": "firststate",
+"org": "First State Auctions",
+"sector": "Retail",
+"detected": "",
+"disclosed": "2026-11-03",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Forum user offered over a million lines of customer data; company confirmed responding to an incident.",
+"affected": "Claimed 1M+ records",
+"data": "Names, emails, phone numbers, addresses (claimed).",
+"actor": "Forum alias 'sexyskin'.",
+"systems": "Not stated.",
+"cause": "Unauthorised access to part of a system.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+],
+"n": 0
+},
+{
+"id": "qantas",
+"org": "Qantas (via Amadeus)",
+"sector": "Travel",
+"detected": "",
+"disclosed": "2026-11-03",
+"status": "operating",
+"conf": "Under investigation",
+"sum": "Qantas says customers may be affected by a breach at travel technology provider Amadeus, contained in September.",
+"affected": "Not known",
+"data": "Possibly personal booking details; no payment data per Amadeus.",
+"actor": "Not identified.",
+"systems": "Qantas systems not affected.",
+"cause": "Breach at airline reservations supplier Amadeus.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+],
+"n": 0
+},
+{
+"id": "wgac",
+"org": "Who Gives A Crap",
+"sector": "Retail",
+"detected": "",
+"disclosed": "2026-11-07",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Customer details exposed in a breach at a US marketing software provider.",
+"affected": "Not disclosed",
+"data": "Names, emails, phones, addresses, total spend.",
+"actor": "Not identified.",
+"systems": "Operating.",
+"cause": "Third-party marketing software provider breached.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+],
+"n": 0
+},
+{
+"id": "ihg",
+"org": "IHG Hotels & Resorts (69 Australian hotels)",
+"sector": "Hospitality",
+"detected": "",
+"disclosed": "2026-11-04",
+"status": "unclear",
+"conf": "Claim only",
+"sum": "Extortion group claims IHG data; Cyber Daily says dozens of Australian hotels potentially affected.",
+"affected": "69 Australian hotels potentially",
+"data": "Guest, loyalty, employee and financial data (claimed).",
+"actor": "BYOD group (claim).",
+"systems": "Not stated.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"Cyber Daily",
+"https://www.cyberdaily.au/security/14510-the-catchup-cyber-daily-s-top-stories-for-november"
+]
+],
+"n": 0,
+"cause": ""
+},
+{
+"id": "expedia",
+"org": "Expedia / Wotif",
+"sector": "Travel",
+"detected": "",
+"disclosed": "2026-11-12",
+"status": "unclear",
+"conf": "Claim only",
+"sum": "Group n0n listed Expedia, claiming over 1TB including Australian customer emails.",
+"affected": "Claimed 1TB+",
+"data": "Customer, loyalty and traveller data (claimed).",
+"actor": "n0n (claim).",
+"systems": "Not stated.",
+"vec": [
+"Undisclosed"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"Privacy Pros",
+"https://privacypros.com.au/privacy-hub/articles/data-breach-australia-what-to-do-2026/"
+]
+],
+"n": 0,
+"cause": ""
+},
+{
+"id": "tca",
+"org": "TCA Accountants & Bookkeepers (Darwin)",
+"sector": "Professional services",
+"detected": "",
+"disclosed": "2026-11-10",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Firm confirms an unauthorised party accessed part of its systems; new ransomware group Hyflock listed it.",
+"affected": "Clients (number not given)",
+"data": "Claimed 60GB incl. tax file numbers, bank details, ABNs, tax records (unconfirmed); data reportedly published.",
+"actor": "Hyflock.",
+"systems": "Not stated.",
+"vec": [
+"Ransomware"
+],
+"src": [
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+],
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+]
+],
+"n": 0,
+"cause": ""
+},
+{
+"id": "sahealth",
+"org": "SA Health (Yorke and Northern LHN)",
+"sector": "Health / government",
+"detected": "",
+"disclosed": "2026-11-20",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "A former staff member inappropriately accessed patient records from September 2024.",
+"affected": "503 patients",
+"n": 503,
+"data": "Patient records.",
+"actor": "Insider (former staff member).",
+"systems": "Not affected; all patients notified.",
+"cause": "Insider misuse: a staff member with legitimate system access looked up records without a work reason over many months. They were stood down and no longer work there.",
+"vec": [
+"Insider"
+],
+"src": [
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+]
+},
+{
+"id": "hitachi",
+"org": "Hitachi Vantara (Australian staff)",
+"sector": "Technology",
+"detected": "",
+"disclosed": "2026-11-20",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "Current and former employees, including Australians, told their data was compromised in an April 2025 incident.",
+"affected": "Australian arm of ~165 staff, plus former staff",
+"data": "Employee data.",
+"actor": "Timing matches a 2025 Akira ransomware attack.",
+"systems": "Not stated.",
+"vec": [
+"Ransomware"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+],
+"n": 0,
+"cause": ""
+},
+{
+"id": "obrien",
+"org": "O'Brien Group Australia",
+"sector": "Hospitality",
+"detected": "",
+"disclosed": "2026-11-23",
+"status": "operating",
+"conf": "Claim; company finds no evidence",
+"sum": "Listed by LockBit 5; the company says it found no evidence of a breach.",
+"affected": "None confirmed",
+"data": "Not stated.",
+"actor": "LockBit 5 (claim).",
+"systems": "Operating.",
+"vec": [
+"Ransomware"
+],
+"src": [
+[
+"ransomware.live",
+"https://www.ransomware.live/id/b2JyaWVuZ3JvdXBhdXN0cmFsaWEuY29tLmF1QGxvY2tiaXQ1"
+],
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+],
+"n": 0,
+"cause": ""
+},
+{
+"id": "golfaus",
+"org": "Golf Australia magazine (NextMedia)",
+"sector": "Media",
+"detected": "",
+"disclosed": "2026-11-19",
+"status": "unclear",
+"conf": "Claim only",
+"sum": "Forum seller claims access to the magazine's Zoho CRM and offers reader data.",
+"affected": "Not known",
+"data": "Reader names, emails, phones (claimed).",
+"actor": "LeonardoBF (forum user).",
+"systems": "Not stated.",
+"cause": "Alleged access to the Zoho CRM account.",
+"vec": [
+"Account compromise"
+],
+"src": [
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+]
+],
+"n": 0
+},
+{
+"id": "nov-claims",
+"org": "Ransomware leak-site claims (November)",
+"sector": "Various",
+"detected": "",
+"disclosed": "2026-11-16",
+"status": "unclear",
+"conf": "Claims only",
+"sum": "Unconfirmed listings of Australian organisations: Prospect Hill Camberwell retirement village (SafePay, 4 Nov), Southern Cross Digital (Soul, 4 Nov), Calvary Christian College Townsville (Qilin, 5 Nov), Leonard's Express (11 Nov), ARRB Group/NTRO (Play, 13 Nov), Power Equipment and Hybrytec (Qilin, 16 Nov), Camsons transport (Spacebears, 25 Nov), Legacy Group Holdings (Qilin, 29 Nov).",
+"affected": "Not known",
+"data": "Varies; mostly no evidence published.",
+"actor": "Qilin, Play, SafePay, Soul, Spacebears and others.",
+"systems": "Not stated.",
+"vec": [
+"Ransomware"
+],
+"src": [
+[
+"ransomware.live",
+"https://www.ransomware.live/map/AU"
+],
+[
+"Australian Cyber Aware",
+"https://kirbyidau.com/australian-cyber-aware-cyber-incidents-listing/"
+],
+[
+"IronSights",
+"https://ironsights.com.au/australian-data-breach-tracker/2026"
+]
+],
+"n": 0,
+"cause": ""
+}
+],
+"actors": [
+{
+"n": "2027 Dataleaks",
+"t": "Extortion crew focused on health and aged care, active since 6 Dec; ransomware.live counts 22 victims, half Australian. Has listed Monash IVF, Cabrini, 4Cyte, Estia, Regis, Albury Wodonga Health, ForHealth, Mind Australia, Latrobe Community Health, Everlight Radiology, plus Arnold Thomas & Becker and Velocity Trade. Steals data and threatens to publish rather than encrypting systems. Deadlines for most of the 7 Dec listings passed early Fri 11 Dec; Monash IVF's is 9am AEDT Sun 13 Dec and Estia's 4am AEDT Mon 14 Dec. All claims unverified."
+},
+{
+"n": "KrimCo",
+"t": "Dark-web forum seller advertising 10.3M records it says came from Woolworths, for US$100–200k. Link to the breach unverified; NSW Police Cybercrime Squad investigating."
+},
+{
+"n": "Qilin and other ransomware brands",
+"t": "Qilin listed at least five Australian businesses in November and December (schools, accountants, distributors). Play, SafePay, LockBit 5, Spacebears, M3RX, The Gentlemen, Hyflock, Aurora and N0n (which listed Repco on 7 Dec) also named Australian victims. Most targets are small and mid-sized firms; claims are tracked via ransomware.live and Australian Cyber Aware."
+},
+{
+"n": "Unattributed",
+"t": "No group has been named for Australia Post, NAB's DDoS, Bunnings, the Attorney-General's Department, DoorDash or most others. The PM says agencies see no sign of a state actor so far; Burke says there is no single source behind the biggest attacks and that the ASD holds significant information on who the hackers are but is withholding it. Treasurer Chalmers says several actors are at work, possibly a mix of state and non-state."
+}
+]
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const I=D.incidents.filter(x=>!x.vec.includes('Precautionary'));
+const SL={down:'Online services down',disrupted:'Partly disrupted',operating:'Running normally',unclear:'Still unclear'};
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return d+' '+MN[m-1]+(y!==2026?' '+y:'')};
+const claimOnly=x=>/claim/i.test(x.conf)&&!/^confirm/i.test(x.conf);
+const known=I.reduce((a,x)=>a+(x.n||0),0);
+const out=I.filter(x=>x.status==='down'||x.status==='disrupted').length;
+const fmt=n=>n>=1e6?Math.floor(n/1e6)+' million':n.toLocaleString('en-AU');
+$('figs').innerHTML=[[I.length,'attacks and breaches tracked since 1 November'],[fmt(known)+'+','customer and staff records exposed (known counts)'],[out,'organisations with services down or disrupted now']].map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+$('lede').textContent=`Australia is going through one of its worst runs of cyber attacks. Big names like Woolworths, Australia Post and Flight Centre have been hit, alongside clinics, schools and small businesses. Check whether a company you use is on the list, and what you should do about it.`;
+$('upd').textContent='Updated '+new Date(D.updated).toLocaleString('en-AU',{timeZone:'Australia/Brisbane',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+' (AEST) · checked every few hours';
+
+/* plain-language "what to do" from what was exposed */
+function todo(x){
+  const parts=(x.data+'.').split(/[.;]/).map(s=>s.toLowerCase()).filter(s=>s.trim()&&!/\b(not|no|without|none)\b/.test(s));
+  const t=parts.join(' ');const a=[];
+  if(/card/.test(t))a.push('Check your card statements. If you paid during the affected period, ask your bank for a replacement card.');
+  if(/password|login/.test(t))a.push('Change that password now, and anywhere else you used the same one.');
+  if(/passport|licen|government id/.test(t))a.push('ID numbers may be exposed: IDCARE (1800 595 160) can help you replace or protect them.');
+  if(/medicare|health|patient|treatment/.test(t))a.push('Health details may be exposed: be wary of anyone contacting you about your care, and check your Medicare claims history in myGov.');
+  if(/tax file|tfn/.test(t))a.push('Tax file numbers involved: contact the ATO and IDCARE to protect your identity.');
+  if(/bank account|bank details|trading account/.test(t))a.push('Bank details involved: tell your bank and watch for unexpected direct debits.');
+  if(/date of birth|dates of birth|birth/.test(t))a.push('Your date of birth may help scammers pass security questions; add a verbal password with your bank or telco if they offer one.');
+  a.push(claimOnly(x)?'This is a criminal claim, not yet confirmed. Watch for a notice from the company.':'Expect scam calls, texts and emails using these details. Contact the company only through its official app or website.');
+  return a;
+}
+const plain=x=>x.data.replace(/\(claimed\)/g,'(claimed by criminals, unconfirmed)');
+
+/* filters */
+const F=[['all','All'],['out','Services down'],['big','Big names'],['health','Health and aged care'],['shop','Shopping'],['travel','Travel and hotels']];
+let f='all',q='';
+const test=x=>(f==='all')||(f==='out'&&(x.status==='down'||x.status==='disrupted'))||(f==='big'&&(x.n>=10000||/Woolworths|Australia Post|National Australia Bank|Bunnings|Coles|Qantas|Flight Centre|DoorDash|Monash IVF|Optimizely|Dan Murphy/.test(x.org)))||(f==='health'&&/Health|Aged/.test(x.sector))||(f==='shop'&&/Retail|Consumer|Delivery/.test(x.sector))||(f==='travel'&&/Travel|Hospitality/.test(x.sector));
+$('chips').innerHTML=F.map(c=>`<button class="chip" data-f="${c[0]}" aria-pressed="${c[0]===f}">${esc(c[1])}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.f;$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));render()});
+const rank={down:0,disrupted:1,unclear:2,operating:3};
+function card(x,open){
+  const d=x.disclosed?fd(x.disclosed):'';
+  return `<details class="card k-${esc(x.status)}" id="c-${esc(x.id)}"${open?' open':''}><summary><span class="c-org"><h3>${esc(x.org)}</h3>${claimOnly(x)?'<span class="unc">Unconfirmed claim</span>':''}</span><span class="c-sec" data-d="${d?' · '+esc(d):''}">${esc(x.sector)}</span><span class="c-date">${esc(d)}</span><span class="st s-${esc(x.status)}">${esc(SL[x.status])}</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+   <p class="lead">${esc(x.sum)}</p>
+   <div><p class="eb">What was taken</p><p>${esc(plain(x))}</p>${x.affected?`<p class="claim">People affected: ${esc(x.affected)}</p>`:''}</div>
+   <div><p class="eb">Services</p><p>${esc(x.systems)}</p></div>
+   ${x.cause&&!x.vec.includes('Undisclosed')?`<div><p class="eb">How it happened</p><p>${esc(x.cause)}</p></div>`:''}
+   <div><p class="eb">What you should do</p><ul class="todo">${todo(x).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+   <div class="src">Sources: ${x.src.map(s=>/^https?:\/\//.test(s[1])?`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`:esc(s[0])).join('')}</div>
+  </div></details>`}
+let showAll=false;const FIRST=12;
+function render(){
+  const qq=q.toLowerCase();
+  const L=I.filter(x=>test(x)&&(!qq||(x.org+' '+x.sum).toLowerCase().includes(qq))).sort((a,b)=>rank[a.status]-rank[b.status]||b.disclosed.localeCompare(a.disclosed));
+  $('cnt').textContent=L.length+(L.length===1?' incident':' incidents')+' · services down first, then newest · tap a row for details';
+  const cut=(!showAll&&!qq&&f==='all'&&L.length>FIRST);const V=cut?L.slice(0,FIRST):L;
+  $('allwrap').hidden=!cut;$('allbtn').textContent='Show all '+L.length+' incidents';
+  $('cards').innerHTML=L.length?V.map(x=>card(x,qq&&L.length<=3)).join(''):'<div class="empty">No match in our list. That is good news, but not a guarantee: smaller breaches are not always made public.</div>';
+  if(qq){const n=L.length;$('hint').textContent=n?`${n} match${n>1?'es':''} found. See below.`:'No match found in the tracked incidents.'}else $('hint').textContent='';
+}
+let t0;$('q').addEventListener('input',e=>{q=e.target.value.trim();clearTimeout(t0);t0=setTimeout(()=>{if(f!=='all'&&q){f='all';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'))}render();if(q.length>2)$('incidents').scrollIntoView({behavior:'smooth',block:'start'})},450)});
+render();
+$('lat').innerHTML=I.slice().sort((a,b)=>b.disclosed.localeCompare(a.disclosed)||rank[a.status]-rank[b.status]).slice(0,5).map(x=>`<li><button type="button" data-id="${esc(x.id)}"><span class="o">${esc(x.org)}</span><span class="d">${esc(fd(x.disclosed))} · ${esc(x.sector)}</span><span class="x s-${esc(x.status)}">${esc(SL[x.status])}</span></button></li>`).join('');
+$('allbtn').addEventListener('click',()=>{showAll=true;render()});
+$('lat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showAll=true;q='';$('q').value='';f='all';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'));render();const c=document.getElementById('c-'+b.dataset.id);if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'})}});
+
+/* nudge the header button once, 3 seconds after load */
+setTimeout(()=>{const b=$('protbtn');if(!b)return;b.classList.add('shake');b.addEventListener('animationend',()=>b.classList.remove('shake'),{once:true})},3000);
+/* email: assembled only on request, never in the page source */
+const mailAddr=()=>{const user='it',domain='pavelchmelar',tld='com.au';return user+String.fromCharCode(64)+domain+'.'+tld};
+{const btn=$('emailBtn'),txt=$('emailText');let shown=false;const reveal=()=>{if(!shown){txt.textContent=mailAddr();btn.setAttribute('href','mailto:'+mailAddr());shown=true}};btn.addEventListener('click',reveal);btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}})}
+/* password manager tip: tap to toggle on touch screens */
+document.querySelectorAll('.tip').forEach(b=>b.addEventListener('click',()=>{const w=b.parentElement;const on=!w.classList.contains('on');w.classList.toggle('on',on);b.setAttribute('aria-expanded',on)}));
+document.addEventListener('click',e=>{if(!e.target.closest('.tipw'))document.querySelectorAll('.tipw.on').forEach(w=>{w.classList.remove('on');w.querySelector('.tip').setAttribute('aria-expanded','false')})});
+/* analyst access signup. FORM_ENDPOINT: set to a form service URL (e.g. Formspree) once hosted on your own site */
+const FORM_ENDPOINT='';
+const pro=$('pro');let lastF=null;
+const openPro=()=>{lastF=document.activeElement;pro.hidden=false;pro.querySelector('input').focus()};
+const closePro=()=>{pro.hidden=true;if(lastF)lastF.focus()};
+$('openpro').addEventListener('click',openPro);$('closepro').addEventListener('click',closePro);
+pro.addEventListener('click',e=>{if(e.target===pro)closePro()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pro.hidden)closePro()});
+$('proform').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f));
+  if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')||!d.ok){$('proerr').textContent='Please add your name, a valid email and tick the box.';return}
+  $('proerr').textContent='';let sent=false;
+  if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:d.name,email:d.email,org:d.org||'',source:'Cyber tracker analyst access'})});sent=r.ok}catch(_){}}
+  const done=$('prodone');f.hidden=true;done.hidden=false;
+  if(sent){done.innerHTML='<p><b>Thanks, request received.</b> I\'ll be in touch shortly with access details.</p>'}
+  else{const body=`Analyst tracker access request\nName: ${d.name}\nEmail: ${d.email}\nCompany/role: ${d.org||'-'}`;
+    done.innerHTML='<p><b>Almost done.</b> Please send this request by email to <span class="addr"></span><button type="button" class="copy" id="cpy">Copy request</button></p><p class="err" id="cpyok" style="color:var(--teal)"></p>';
+    done.querySelector('.addr').textContent=mailAddr();
+    $('cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(body);$('cpyok').textContent='Copied. Paste it into an email to the address above.'}catch(_){$('cpyok').textContent='Copy blocked here. Write a short email with your name and company.'}})}
+});
+
+/* mid-page business nudge, computed from the data */
+const kc=I.filter(x=>x.cause&&!x.vec.includes('Undisclosed'));const sup=kc.filter(x=>x.vec.includes('Third-party supplier')).length;
+$('supn').textContent=sup;$('supof').textContent='of '+kc.length;
+$('mid').textContent=`Of the ${kc.length} incidents where we know how attackers got in, ${sup} came through an outside supplier holding the company's data. Do you know which of your suppliers hold yours?`;
+}
+</script>
+</body>
+</html>
+
+</body></html>
