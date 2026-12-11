@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Australian cyber attack tracker</title>
 <meta name="claude:search" content="A plain-language public tracker of cyber attacks and data breaches affecting Australians since November 2026, updated every few hours. Visitors search for a company to see if it was hit, what was taken and what to do next, with a protect-yourself checklist and a contact panel for an independent IT security consultant. Dark teal and mint consumer-safety style, like a public alert board.">
+<script>
+if(/(^|\.)pavelchmelar\.com\.au$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xi19ppfn2s");}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%2214%22 y=%2262%22 width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23018076%22/%3E%3Crect x=%2238%22 y=%2238%22 width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23018076%22/%3E%3Crect x=%2262%22 y=%2214%22 width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%233DE8C9%22/%3E%3C/svg%3E">
 <style>
@@ -238,6 +241,7 @@ a{color:var(--teal);text-underline-offset:3px}
 footer{background:var(--ink-deep);color:rgba(255,255,255,.6);font-size:12.5px;text-align:center}
 footer .s{max-width:820px;margin:10px auto 0}
 footer a{color:var(--mint)}
+.ver{margin:14px auto 0;font-size:11.5px;color:rgba(255,255,255,.4);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .fl{letter-spacing:.08em;line-height:1.9}.fl .sep{color:var(--g2);margin:0 8px}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(5,20,26,.6);display:grid;place-items:center;padding:16px}
 .modal[hidden]{display:none}
@@ -257,6 +261,8 @@ footer a{color:var(--mint)}
 <footer class="band" style="padding-top:40px;padding-bottom:40px">
   <div class="fl">PAVEL CHMELAR <span class="sep">·</span> IT SYSTEMS &amp; SECURITY CONSULTANT <span class="sep">·</span> SUNSHINE COAST, QLD<br><span style="opacity:.7">© 2026 · <a href="https://pavelchmelar.com.au" target="_blank" rel="noopener">pavelchmelar.com.au</a></span></div>
   <p class="s">Independent tracker compiled from company statements, ASX announcements, news reports and specialist breach trackers (IronSights, Australian Cyber Aware, ransomware.live, Cyber Daily). Criminal claims are marked as unconfirmed. General information only, not legal or financial advice. </p>
+  <p class="s">This site uses Microsoft Clarity to count visits and see how the page is used; no personal details are sold or shared.</p>
+  <p class="ver" id="ver"></p>
 </footer>
 <div class="modal" id="pro" role="dialog" aria-modal="true" aria-labelledby="proh" hidden>
   <div class="mbox">
@@ -2277,6 +2283,11 @@ $('lat').innerHTML=I.slice().sort((a,b)=>b.disclosed.localeCompare(a.disclosed)|
 $('allbtn').addEventListener('click',()=>{showAll=true;render()});
 $('lat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showAll=true;q='';$('q').value='';f='all';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'));render();const c=document.getElementById('c-'+b.dataset.id);if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'})}});
 
+/* version stamp: layout version + data timestamp + where this copy is served from */
+const PAGE_VERSION='v1.5 · 11 Dec 2026';
+{const du=new Date(D.updated).toLocaleString('en-AU',{timeZone:'Australia/Brisbane',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+ const host=/pavelchmelar\.com\.au$/.test(location.hostname)?'live site':/github\.io$/.test(location.hostname)?'GitHub Pages':location.protocol==='file:'?'local file':'claude.ai preview';
+ $('ver').textContent=`Page ${PAGE_VERSION} · Data ${du} AEST · ${D.incidents.length} records · ${host}`;}
 /* nudge the header button once, 3 seconds after load */
 setTimeout(()=>{const b=$('protbtn');if(!b)return;b.classList.add('shake');b.addEventListener('animationend',()=>b.classList.remove('shake'),{once:true})},3000);
 /* email: assembled only on request, never in the page source */
@@ -2286,7 +2297,7 @@ const mailAddr=()=>{const user='it',domain='pavelchmelar',tld='com.au';return us
 document.querySelectorAll('.tip').forEach(b=>b.addEventListener('click',()=>{const w=b.parentElement;const on=!w.classList.contains('on');w.classList.toggle('on',on);b.setAttribute('aria-expanded',on)}));
 document.addEventListener('click',e=>{if(!e.target.closest('.tipw'))document.querySelectorAll('.tipw.on').forEach(w=>{w.classList.remove('on');w.querySelector('.tip').setAttribute('aria-expanded','false')})});
 /* analyst access signup. FORM_ENDPOINT: set to a form service URL (e.g. Formspree) once hosted on your own site */
-const FORM_ENDPOINT='';
+const FORM_ENDPOINT='https://formspree.io/f/xnpvpdwa';
 const pro=$('pro');let lastF=null;
 const openPro=()=>{lastF=document.activeElement;pro.hidden=false;pro.querySelector('input').focus()};
 const closePro=()=>{pro.hidden=true;if(lastF)lastF.focus()};
@@ -2296,7 +2307,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pro.hidden)closePr
 $('proform').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f));
   if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')||!d.ok){$('proerr').textContent='Please add your name, a valid email and tick the box.';return}
   $('proerr').textContent='';let sent=false;
-  if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:d.name,email:d.email,org:d.org||'',source:'Cyber tracker analyst access'})});sent=r.ok}catch(_){}}
+  if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:d.name,email:d.email,company_role:d.org||'',consent:'yes',source:'Cyber tracker analyst access',_subject:'Analyst tracker access request: '+d.name})});sent=r.ok}catch(_){}}
   const done=$('prodone');f.hidden=true;done.hidden=false;
   if(sent){done.innerHTML='<p><b>Thanks, request received.</b> I\'ll be in touch shortly with access details.</p>'}
   else{const body=`Analyst tracker access request\nName: ${d.name}\nEmail: ${d.email}\nCompany/role: ${d.org||'-'}`;
