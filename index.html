@@ -309,7 +309,7 @@ footer a{color:var(--mint)}
 
 <script id="data" type="application/json">
 {
-"updated": "2026-12-13T03:58:00+10:00",
+"updated": "2026-12-13T08:56:00+10:00",
 "log": [
 {
 "d": "2026-12-10",
@@ -370,6 +370,10 @@ footer a{color:var(--mint)}
 {
 "d": "2026-12-12",
 "t": "23:47 – No new incidents found on IronSights, ransomware.live, the Australian cyber incidents log, Assured, OzTechWatch or Strike Cyber since the last check. Commonwealth Bank says a brief CommBank app and NetBank outage on Saturday evening was a technical issue, not a cyber incident. Reminder for IT teams: Microsoft Exchange Server has an actively exploited flaw with no patch yet (CVE-2026-145693, disclosed 7 Dec). Monash IVF's ransom deadline is 9am AEDT Sunday (8am Brisbane); no update yet. Woolworths online still offline."
+},
+{
+"d": "2026-12-13",
+"t": "08:56 – Monash IVF: the hackers' 9am AEDT Sunday deadline has passed; no publication of patient data had been reported at this check, and a NSW Supreme Court interim injunction (granted 11 Dec) bans anyone sharing the stolen data. Estia Health: ransomware.live shows 2027 Dataleaks removed its leak-site post on 11 Dec. No new incidents found overnight on IronSights, ransomware.live, the Australian cyber incidents log, Assured, OzTechWatch or Strike Cyber. Woolworths online still offline."
 }
 ],
 "gov": [
@@ -440,6 +444,10 @@ footer a{color:var(--mint)}
 {
 "d": "12 Dec",
 "t": "Queensland Customer Services Minister Steve Minnikin says the Justice Department breach came from a fake IT support call on Microsoft Teams and apologises; he also confirms separate incidents at the QRIDA grants portal and an Energy Queensland subsidiary. Tasmania isolates a hacked internal IT system and says no personal data was taken."
+},
+{
+"d": "12 Dec",
+"t": "Queensland minister Steve Minnikin says the cyber threat is probably here to stay and urges people to treat security vigilance, including regular password changes, as a new way of life. Federal minister Chris Bowen says the hacks are driven by AI rather than a lack of corporate investment, and organisations need to keep up."
 }
 ],
 "incidents": [
@@ -594,18 +602,26 @@ footer a{color:var(--mint)}
 "disclosed": "2026-12-04",
 "status": "operating",
 "conf": "Confirmed · ransom threat",
-"sum": "Patient health and treatment information copied on 1–2 Dec. Hackers threaten to publish it at 9am AEDT Sunday 13 Dec unless paid.",
+"sum": "Patient health and treatment information copied on 1–2 Dec. Hackers threatened to publish it at 9am AEDT Sunday 13 Dec unless paid; the deadline has passed and no publication had been reported at this check. A court order bans anyone from sharing the data.",
 "affected": "Not disclosed; attackers claim 18,395 client IDs; 53 patients had financial info affected",
 "n": 0,
 "data": "Health and treatment information, names, contact details, dates of birth, Medicare numbers, some bank account and card details. Attackers also claim pregnancy results and donor information.",
 "actor": "2027 Dataleaks (claims unverified). Says it hit at least 10 other health and aged care providers.",
-"systems": "Clinics, labs and day hospitals operating normally. Stored embryos, eggs and sperm unaffected: cryo tanks are not internet-connected.",
+"systems": "Clinics, labs and day hospitals operating normally. Stored embryos, eggs and sperm unaffected: cryo tanks are not internet-connected. On 11 Dec the NSW Supreme Court granted Monash IVF an interim injunction against the hackers; the company warns that anyone who publishes, accesses or passes on the stolen data may be in contempt of court. Monash IVF says it will never ask patients for passwords or payment details. It has not said whether a ransom was demanded or paid.",
 "cause": "Two separate entry points. (1) Social engineering: staff were tricked into granting access, which reached clinical auditing files held apart from the main patient systems. (2) A vulnerability in the public website exposed data people had submitted through online enquiry forms. Support line 1800 628 533.",
 "vec": [
 "Social engineering",
 "Software vulnerability"
 ],
 "src": [
+[
+"Bushletter (injunction) 12 Dec",
+"https://www.bushletter.com/monash-ivf-injunction-hackers/"
+],
+[
+"The New Daily 13 Dec",
+"https://www.thenewdaily.com.au/finance/consumer/2026/12/13/cyber-attacks-here-to-stay"
+],
 [
 "techAU",
 "https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
@@ -1293,13 +1309,17 @@ footer a{color:var(--mint)}
 "affected": "~15,000 files (attacker claim)",
 "n": 0,
 "data": "Claimed to include sensitive patient records and financial information.",
-"actor": "2027 Dataleaks (claim). Says it will publish the files by 14 Dec.",
+"actor": "2027 Dataleaks (claim). It had said it would publish the files by 14 Dec, but ransomware.live shows the group's leak-site post was removed on 11 Dec; the reason is not known.",
 "systems": "Care operations continuing.",
 "cause": "",
 "vec": [
 "Undisclosed"
 ],
 "src": [
+[
+"ransomware.live (Estia listing)",
+"https://www.ransomware.live/id/RXN0aWEgSGVhbHRoIFB0eSBMdGRAMjAyNyBEYXRhbGVha3M"
+],
 [
 "IronSights",
 "https://ironsights.com.au/australian-data-breach-tracker/2026"
@@ -2642,7 +2662,7 @@ footer a{color:var(--mint)}
 "actors": [
 {
 "n": "2027 Dataleaks",
-"t": "Extortion crew focused on health and aged care, active since 6 Dec; ransomware.live counts 22 victims, half Australian. Has listed Monash IVF, Cabrini, 4Cyte, Estia, Regis, Albury Wodonga Health, ForHealth, Mind Australia, Latrobe Community Health, Everlight Radiology, plus Arnold Thomas & Becker and Velocity Trade. Steals data and threatens to publish rather than encrypting systems. Deadlines for most of the 7 Dec listings passed early Fri 11 Dec; Monash IVF's is 9am AEDT Sun 13 Dec and Estia's 4am AEDT Mon 14 Dec. All claims unverified."
+"t": "Extortion crew focused on health and aged care, active since 6 Dec; ransomware.live counts 22 victims, half Australian. Has listed Monash IVF, Cabrini, 4Cyte, Estia, Regis, Albury Wodonga Health, ForHealth, Mind Australia, Latrobe Community Health, Everlight Radiology, plus Arnold Thomas & Becker and Velocity Trade. Steals data and threatens to publish rather than encrypting systems. Deadlines for most of the 7 Dec listings passed early Fri 11 Dec; Monash IVF's 9am AEDT Sun 13 Dec deadline has passed with no publication reported at last check, and a NSW Supreme Court injunction bans sharing that data; the Estia listing was removed from the leak site on 11 Dec. All claims unverified."
 },
 {
 "n": "KrimCo",
