@@ -310,7 +310,7 @@ footer a{color:var(--mint)}
 
 <script id="data" type="application/json">
 {
-"updated": "2026-12-15T05:50:00+10:00",
+"updated": "2026-12-15T08:50:00+10:00",
 "log": [
 {
 "d": "2026-12-10",
@@ -403,6 +403,10 @@ footer a{color:var(--mint)}
 {
 "d": "2026-12-15",
 "t": "05:50 – Overnight check: 2027 Dataleaks listed cgw.com.au (domain of Brisbane law firm Cooper Grace Ward) on its leak site on 14 Dec; unconfirmed, added to the December claims card. Cabrini has been texting possibly affected people since 9 Dec (helpline 03 9508 8988). Origin's 1Bill incident is its second breach this year. Woolworths online still offline on day eight, and its Cartology digital advertising is paused. No other new incidents found overnight on IronSights, ransomware.live, the Australian cyber incidents log, Assured, Australian Cyber Aware, OzTechWatch, Strike Cyber or the ASD site."
+},
+{
+"d": "2026-12-15",
+"t": "08:50 – Added the ACNC (national charity regulator): names and email addresses in 352 Charity Portal records accessed through a third-party service provider. Mind Australia confirms unauthorised access to its systems after the 2027 Dataleaks claim; extent still unclear. AFR reports OpenAI told the PM that China-developed AI models were likely behind the attacks (not confirmed by government). iiNet says Monday's Melbourne internet outages were not a cyber attack. Woolworths online still offline on day eight. No new leak-site claims on ransomware.live; IronSights, the Australian cyber incidents log, Assured, OzTechWatch and Strike Cyber showed no newer entries than the last check."
 }
 ],
 "gov": [
@@ -484,7 +488,7 @@ footer a{color:var(--mint)}
 },
 {
 "d": "14 Dec",
-"t": "At the G20 in Miami, Albanese meets the heads of OpenAI, Anthropic and Google: OpenAI's Sam Altman says it will help Australia on AI control and transparency, Anthropic's Dario Amodei says it will work with Australia on cyber defence, and Google's Sundar Pichai says it is deeply committed to Australia. OpenAI also says it found no evidence linking its models to the Australian incidents it examined. No detailed commitments have been released."
+"t": "At the G20 in Miami, Albanese meets the heads of OpenAI, Anthropic and Google: OpenAI's Sam Altman says it will help Australia on AI control and transparency, Anthropic's Dario Amodei says it will work with Australia on cyber defence, and Google's Sundar Pichai says it is deeply committed to Australia. OpenAI also says it found no evidence linking its models to the Australian incidents it examined. No detailed commitments have been released. The Australian Financial Review reports that OpenAI's global affairs chief Chris Lehane told the Prime Minister that AI models developed in China were likely behind the attacks; the government has not confirmed this."
 },
 {
 "d": "14 Dec",
@@ -672,6 +676,35 @@ footer a{color:var(--mint)}
 [
 "Market Index live 14 Dec",
 "https://www.marketindex.com.au/news/asx-200-live-today-monday-14th-december"
+]
+]
+},
+{
+"id": "acnc",
+"org": "Australian Charities and Not-for-profits Commission (ACNC)",
+"sector": "Government",
+"detected": "",
+"disclosed": "2026-12-14",
+"status": "operating",
+"conf": "Confirmed",
+"sum": "The national charity regulator confirmed that someone gained unauthorised access to names and email addresses in 352 records from its Charity Portal, through one of its outside service providers.",
+"affected": "352 Charity Portal records",
+"n": 352,
+"data": "Names and email addresses linked to Charity Portal logins between 2 and 5 December. No other information was accessed, according to the ACNC.",
+"actor": "Not identified.",
+"systems": "The ACNC has contacted the people affected with advice, notified the privacy regulator (OAIC) and says it is working to stop it happening again. No disruption to the Charity Portal has been reported.",
+"cause": "Unauthorised access through a third-party service provider used by the ACNC, involving Charity Portal login records from 2 to 5 December. The ACNC has not named the provider or said exactly how the access happened.",
+"vec": [
+"Third-party supplier"
+],
+"src": [
+[
+"ACNC",
+"https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records"
+],
+[
+"SmartCompany live 15 Dec",
+"https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-15/"
 ]
 ]
 },
@@ -1680,18 +1713,30 @@ footer a{color:var(--mint)}
 "detected": "",
 "disclosed": "2026-12-09",
 "status": "operating",
-"conf": "Acknowledged",
-"sum": "Both listed by 2027 Dataleaks and have acknowledged incidents.",
+"conf": "Confirmed",
+"sum": "Both were listed by the extortion group 2027 Dataleaks. Latrobe Community Health says its incident is contained. Mind Australia, a community mental health provider, confirmed on 14 Dec that there was unauthorised access to its systems; how much data was affected is still unclear.",
 "affected": "Not disclosed",
 "n": 0,
-"data": "Not disclosed.",
-"actor": "2027 Dataleaks (unverified), claiming client records and Latrobe payroll files covering 1,605 employee IDs. Ransom deadline passed early Fri 11 Dec (AEDT); BreachNews reports the listing already marked as published (unverified).",
-"systems": "Care operations continuing. Latrobe Community Health says the incident is contained and services unaffected while it assesses exposure.",
+"data": "Not yet disclosed by either organisation. Mind Australia says it will contact anyone whose personal information is found to be affected.",
+"actor": "2027 Dataleaks (unverified). For Mind Australia it claims a client workbook of about 9,500 contacts, billing and service records including about 1,685 NDIS IDs, clinical files for at least 11 clients (some reportedly minors) and a payroll report covering 593 staff IDs; for Latrobe, payroll files covering 1,605 employee IDs. Ransom deadline passed early Fri 11 Dec (AEDT); BreachNews reports the listing already marked as published (unverified).",
+"systems": "Care operations continuing. Mind Australia says services are running normally and it is working with cyber security specialists; it has reported the incident to the ACSC and notified the OAIC. Latrobe Community Health says the incident is contained and services unaffected while it assesses exposure.",
 "cause": "",
 "vec": [
 "Undisclosed"
 ],
 "src": [
+[
+"Mind Australia notice",
+"https://www.mindaustralia.org.au/news/notice-service-users-cyber-security-incident"
+],
+[
+"SmartCompany live 15 Dec",
+"https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-15/"
+],
+[
+"Cyber Daily",
+"https://www.cyberdaily.au/security/14565-mind-australia-confirms-cyber-investigation-underway-in-wake-of-ransomware-claims"
+],
 [
 "techAU",
 "https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
@@ -2898,7 +2943,7 @@ footer a{color:var(--mint)}
 "actors": [
 {
 "n": "2027 Dataleaks",
-"t": "Extortion crew focused on health and aged care, active since 6 Dec; ransomware.live counts 22 victims, half Australian. Has listed Monash IVF, Cabrini, 4Cyte, Estia, Regis, Albury Wodonga Health, ForHealth, Mind Australia, Latrobe Community Health, Everlight Radiology, plus Arnold Thomas & Becker and Velocity Trade. Steals data and threatens to publish rather than encrypting systems. Deadlines for most of the 7 Dec listings passed early Fri 11 Dec. After its 9am AEDT Sun 13 Dec deadline, Monash IVF confirmed the group had published patient data online, despite a NSW Supreme Court injunction banning anyone from sharing it. The Estia listing was removed from the leak site on 11 Dec, and Albury-Wodonga Health was posted again on or after 11 Dec. Other claims unverified. On 14 Dec it listed cgw.com.au, the domain of Brisbane law firm Cooper Grace Ward (unverified)."
+"t": "Extortion crew focused on health and aged care, active since 6 Dec; ransomware.live counts 22 victims, half Australian. Has listed Monash IVF, Cabrini, 4Cyte, Estia, Regis, Albury Wodonga Health, ForHealth, Mind Australia, Latrobe Community Health, Everlight Radiology, plus Arnold Thomas & Becker and Velocity Trade. Steals data and threatens to publish rather than encrypting systems. Deadlines for most of the 7 Dec listings passed early Fri 11 Dec. After its 9am AEDT Sun 13 Dec deadline, Monash IVF confirmed the group had published patient data online, despite a NSW Supreme Court injunction banning anyone from sharing it. The Estia listing was removed from the leak site on 11 Dec, and Albury-Wodonga Health was posted again on or after 11 Dec. Mind Australia confirmed on 14 Dec that there was unauthorised access to its systems. Other claims unverified. On 14 Dec it listed cgw.com.au, the domain of Brisbane law firm Cooper Grace Ward (unverified)."
 },
 {
 "n": "KrimCo",
@@ -2914,7 +2959,7 @@ footer a{color:var(--mint)}
 },
 {
 "n": "Unattributed",
-"t": "No group has been named for NAB's DDoS, Bunnings, David Jones, Virgin Australia, the University of Sydney, the Attorney-General's Department, the Tasmanian Government, the Queensland Justice Department's Teams impersonator, Origin's 1Bill, AFG, DoorDash or most others. Forum seller KrimCo is offering data it says came from Australia Post (unverified). The PM says agencies see no sign of a state actor so far; Burke says there is no single source behind the biggest attacks and that the ASD holds significant information on who the hackers are but is withholding it. Treasurer Chalmers says several actors are at work, possibly a mix of state and non-state."
+"t": "No group has been named for NAB's DDoS, Bunnings, David Jones, Virgin Australia, the University of Sydney, the Attorney-General's Department, the Tasmanian Government, the Queensland Justice Department's Teams impersonator, Origin's 1Bill, AFG, the ACNC, DoorDash or most others. Forum seller KrimCo is offering data it says came from Australia Post (unverified). The PM says agencies see no sign of a state actor so far; Burke says there is no single source behind the biggest attacks and that the ASD holds significant information on who the hackers are but is withholding it. Treasurer Chalmers says several actors are at work, possibly a mix of state and non-state."
 }
 ]
 }
