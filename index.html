@@ -310,7 +310,7 @@ footer a{color:var(--mint)}
 
 <script id="data" type="application/json">
 {
-"updated": "2026-12-15T11:57:00+10:00",
+"updated": "2026-12-15T14:52:00+10:00",
 "log": [
 {
 "d": "2026-12-10",
@@ -411,6 +411,10 @@ footer a{color:var(--mint)}
 {
 "d": "2026-12-15",
 "t": "11:57 – Added Workforce Health Assessors: an intruder copied health assessment details and some passport, licence and Medicare numbers through a flaw in the Metabase analytics tool. Also added three earlier confirmed incidents missed until now: St Vincent's Hospital Melbourne (9 Dec), Scanlan Theodore (7 Dec, via supplier Triple Whale) and Murdoch University (2 Dec, via Turnitin). Maytronics confirms customer and dealer details were taken. Arnold Thomas & Becker moved to its own card after Cyber Daily reported files posted online (unconfirmed). Woolworths shelf gaps spread to Sydney and Inghams pulls its earnings guidance; online shopping still offline on day eight. Police disrupt the Akira ransomware network. No new leak-site claims on ransomware.live; the ASD alerts page could not be opened."
+},
+{
+"d": "2026-12-15",
+"t": "14:52 – Added an earlier report missed until now: 92,774 Australian-issued bank card numbers taken from overseas payment processors by a criminal using AI tools (reported 3 Dec; the banks themselves were not hacked). Financial regulators urge banks to strengthen cyber defences and warn that patching may mean short online service outages. AFG's BrokerEngine Plus and FinanceVault systems are also offline this week. No new incidents found on the specialist trackers since the last check; some showed copies from this morning or late Monday. No change reported at Woolworths, where online shopping is still offline on day eight."
 }
 ],
 "gov": [
@@ -505,6 +509,10 @@ footer a{color:var(--mint)}
 {
 "d": "15 Dec",
 "t": "Europol and Britain's National Crime Agency are reported to have disrupted the Akira ransomware network: one arrest in Romania and about 300 servers seized or disrupted. Police say Akira has targeted about 12,000 organisations worldwide since March 2023. No Australian agency was named in the report (Reuters via iTnews)."
+},
+{
+"d": "15 Dec",
+"t": "The Council of Financial Regulators (APRA, ASIC, Treasury and the Reserve Bank) urges banks and other financial firms to strengthen their cyber defences, and says installing security updates may mean some online services have to be switched off temporarily. It will start talks with senior executives on cyber security and crisis planning, and wants firms to begin moving to post-quantum encryption (Reuters)."
 }
 ],
 "incidents": [
@@ -683,12 +691,16 @@ footer a{color:var(--mint)}
 "n": 13,
 "data": "Details 13 brokers had entered into online forms on the two websites. No customer data accessed in that incident, according to AFG. For BrokerEngine, no evidence so far that broker or customer personal data was accessed or taken, though AFG says that may change.",
 "actor": "Not identified.",
-"systems": "Both broker websites taken offline. BrokerEngine, which brokers use to manage loan applications, is offline and expected to stay down this week; brokers are using other application processes. AFG has notified the ACSC and does not expect a material financial impact. AFG says it will never ask for passwords, codes or bank details by phone, text or email.",
+"systems": "Both broker websites taken offline. BrokerEngine, which brokers use to manage loan applications, is offline and expected to stay down all this week, along with the BrokerEngine Plus customer management system and the FinanceVault customer portal (AFG said in November the platform had more than 4,400 users, nearly 20% of them brokers with other groups); brokers are using other application processes. AFG has notified the ACSC and does not expect a material financial impact. AFG says it will never ask for passwords, codes or bank details by phone, text or email. AFG has found no link so far between the website incident and the BrokerEngine one.",
 "cause": "",
 "vec": [
 "Undisclosed"
 ],
 "src": [
+[
+"The Adviser 14 Dec (week-long outage)",
+"https://www.theadviser.com.au/aggregator/49399-afg-crm-to-remain-offline-this-week-after-major-cyber-incident"
+],
 [
 "StockWire X (ASX) 14 Dec",
 "https://stockwirex.com/asx-stock-news/financials-fintech/afg-australian-finance-group-brokerengine-cyber-incident-december-2026/"
@@ -2340,6 +2352,40 @@ footer a{color:var(--mint)}
 [
 "techAU",
 "https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"
+]
+]
+},
+{
+"id": "cards",
+"org": "Overseas payment processors (Australian bank cards)",
+"sector": "Financial services",
+"detected": "",
+"disclosed": "2026-12-03",
+"status": "operating",
+"conf": "Reported by security researchers",
+"sum": "Security firm SOCRadar found that a criminal used AI tools to break into overseas payment companies and take the details of more than 737,000 cards, 92,774 of them issued by Australian banks. The Australian banks themselves were not hacked.",
+"affected": "92,774 Australian-issued cards (researchers' count)",
+"n": 92774,
+"data": "Card numbers. About 47,000 of the Australian cards had not yet expired and about 39,000 came with the security code (CVV). Not confirmed how many cards still work. If you shop on overseas sites, check your card statements for payments you don't recognise.",
+"actor": "Not identified.",
+"systems": "No outage. By issuer: Commonwealth Bank 22,616 cards, NAB 19,759, ANZ 10,678 and Westpac 9,422. About 97% of the Australian numbers matched billing data from one UK payment gateway, which SOCRadar has not named. The companies breached mostly handled online payments for higher-risk sellers such as betting, supplements and crypto sites. SOCRadar says it has told the organisations affected; the four banks had not responded when iTnews published.",
+"cause": "A criminal operator ran freely available AI hacking agents (Strix and Cairn) against 26 overseas payment and affiliate companies between 17 and 25 November, at a cost of about US$3 to scan each target. SOCRadar says the agents were used to break into payment systems and decrypt stored card tables. It pieced this together from the files on the attacker's own server.",
+"vec": [
+"AI-automated",
+"Third-party supplier"
+],
+"src": [
+[
+"iTnews 3 Dec",
+"https://www.itnews.com.au/news/ai-agents-helped-steal-93000-australian-card-numbers-630745"
+],
+[
+"Adaptd.ai (summary)",
+"https://adaptd.ai/updates/ai-agents-stole-australian-card-numbers/"
+],
+[
+"Webber Insurance breach list",
+"https://www.webberinsurance.com.au/data-breaches-list"
 ]
 ]
 },
