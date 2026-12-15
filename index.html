@@ -310,7 +310,7 @@ footer a{color:var(--mint)}
 
 <script id="data" type="application/json">
 {
-"updated": "2026-12-16T05:57:00+10:00",
+"updated": "2026-12-16T08:52:00+10:00",
 "log": [
 {
 "d": "2026-12-10",
@@ -427,6 +427,10 @@ footer a{color:var(--mint)}
 {
 "d": "2026-12-16",
 "t": "05:57 – Added Austin Health (Melbourne), where hackers reportedly posed as IT staff; The Age's source says six Victorian health services have been hacked in recent weeks. Albury Wodonga Health says data relating to it has been published online. A newly found register (cyberincidents.au) pointed to other confirmed incidents missed until now: Bendigo Health, online stores hit through Yotpo (TEAMM8, Alpha-H) and Bazaarvoice (Sparky Direct, about 17,300 customers), charities hit through Funraisin (Children's Cancer Institute, MS Plus), attempted intrusions at TAFE Queensland and Maritime Safety Queensland, Chung Wah Community Care (about 4,000 records) and Zenith Payments. Woolworths online still offline, day nine. No new leak-site claims seen, though most specialist trackers only showed Tuesday's copies and the ASD alerts page could not be opened."
+},
+{
+"d": "2026-12-16",
+"t": "08:52 – The Prime Minister will convene National Cabinet next week on cyber attacks and AI (no date yet). 2027 Dataleaks has listed national law firm Macpherson Kelley on its leak site (14 Dec; unconfirmed). Added a card for precautionary shutdowns with no breach reported: Victorian Water Register, Powerlink Queensland, RACGP and Queensland's housing department. More detail on Purebaby and Mr Vitamins (via Yotpo) and Bondi Sands and Designer Appliances (via Bazaarvoice). Woolworths online still offline, day nine. No newly confirmed breaches found since the 05:57 check, though most specialist trackers only showed Tuesday's copies, and the ASD page only an old one."
 }
 ],
 "gov": [
@@ -541,6 +545,10 @@ footer a{color:var(--mint)}
 {
 "d": "15 Dec",
 "t": "ASD chief Abigail Bradshaw is reported as saying literally hundreds of criminal cyber actors are behind the wave of attacks, and that formally naming those responsible will take time (SBS News)."
+},
+{
+"d": "16 Dec",
+"t": "Albanese says he will convene a virtual National Cabinet meeting next week on AI and the wave of cyber attacks, after Tasmania's Premier asked for one. No date has been given. Speaking in Miami before flying home on Thursday, he said AI should help counter the threat but needs guardrails and rules (ABC, Guardian Australia)."
 }
 ],
 "incidents": [
@@ -749,16 +757,16 @@ footer a{color:var(--mint)}
 },
 {
 "id": "yotpo",
-"org": "TEAMM8, Alpha-H and other online stores (via Yotpo)",
+"org": "TEAMM8, Alpha-H, Purebaby, Mr Vitamins and other online stores (via Yotpo)",
 "sector": "Retail",
 "detected": "",
 "disclosed": "2026-12-14",
 "status": "operating",
 "conf": "Confirmed",
-"sum": "Australian online stores are telling customers their contact details were copied in a breach at Yotpo, an outside company that runs loyalty programs and product reviews. Swimwear label TEAMM8 and skincare brand Alpha-H have both emailed customers. An Australian incident register also lists Purebaby and Mr Vitamins.",
+"sum": "Australian online stores are telling customers their contact details were copied in a breach at Yotpo, an outside company that runs loyalty programs and product reviews. Swimwear label TEAMM8 and skincare brand Alpha-H have both emailed customers. Children's clothing brand Purebaby and health retailer Mr Vitamins have also said they are affected, according to an Australian incident register.",
 "affected": "15% of TEAMM8 customers; others not disclosed",
 "n": 0,
-"data": "Names and email addresses, and in some cases phone numbers. No passwords or payment card details, according to TEAMM8. Alpha-H says Yotpo does not store credit card details.",
+"data": "Names and email addresses, and in some cases phone numbers. Purebaby order details were also involved, and for some Mr Vitamins customers possibly order numbers, product names and postal addresses. No passwords or payment card details, according to TEAMM8. Alpha-H says Yotpo does not store credit card details.",
 "actor": "Not identified. Yotpo says an unauthorised third party claimed to have taken data from an internal system.",
 "systems": "The stores' own systems are not reported affected. TEAMM8 has moved its rewards program off Yotpo and cut Yotpo's access to its stores. Overseas, US bookseller Barnes & Noble was also affected.",
 "cause": "Breach at Yotpo, a shared supplier, which told its business customers on 10 December. How the intruder got in has not been released. One loyalty or reviews provider can hold customer lists for many shops at once.",
@@ -793,7 +801,7 @@ footer a{color:var(--mint)}
 "n": 0,
 "data": "Not confirmed. Authorities have not said what information was accessed, whether client files were involved or how many people are affected. The Sydney Morning Herald reports client information is feared to be in criminals' hands.",
 "actor": "Not identified.",
-"systems": "No service outage has been reported. The state's Chief Cyber Security Officer declared the major incident, and a spokesperson for Attorney General Michael Daley said protecting confidential information and keeping legal help available are the priorities. The police cybercrime squad was told on Tuesday 15 December and its Strike Force Civic is investigating with Cyber Security NSW. The agency handles tens of thousands of NSW court cases a year, so its files can be very sensitive.",
+"systems": "No service outage has been reported. The state's Chief Cyber Security Officer declared the major incident, and a spokesperson for Attorney General Michael Daley said protecting confidential information and keeping legal help available are the priorities. The police cybercrime squad was told on Tuesday 15 December and its Strike Force Civic is investigating with Cyber Security NSW. The agency handles tens of thousands of NSW court cases a year, so its files can be very sensitive. Legal Aid NSW says it will contact anyone whose information is confirmed to be compromised.",
 "cause": "",
 "vec": [
 "Undisclosed"
@@ -818,6 +826,10 @@ footer a{color:var(--mint)}
 [
 "ABC cyber crime page (15 Dec)",
 "https://www.abc.net.au/news/topic/cyber-crime"
+],
+[
+"BreachNews 15 Dec",
+"https://breachnews.com/breaches/legal-aid-nsw-tafe-nsw-police-cyber-incidents/"
 ]
 ]
 },
@@ -1894,7 +1906,7 @@ footer a{color:var(--mint)}
 "sum": "A caller posing as IT support tricked a staff member over a Microsoft Teams call into sharing their screen and login, and about 11,300 department documents were downloaded before access was cut. The government calls it a one-off scam and human error, not a wider breach of its systems.",
 "affected": "About 11,300 documents accessed; at least 12 found so far contain confidential details of crime victims or witnesses",
 "n": 0,
-"data": "Court and tribunal documents (about 3,500, including some closed-court and children's court judgments), about 800 Legal Aid-related documents, and files from the Director of Public Prosecutions, the Public Guardian, liquor and gaming regulation, Forensic Science Queensland and corporate services. At least 12 documents hold confidential victim or witness information. No licence or passport details found in the liquor and gaming files reviewed. No evidence that Births, Deaths and Marriages, Fair Trading or Blue Card and worker screening data was accessed.",
+"data": "Court and tribunal documents (about 3,500, including some closed-court and children's court judgments), about 800 documents linked to Legal Aid Queensland, and files from the Director of Public Prosecutions, the Public Guardian, liquor and gaming regulation, Forensic Science Queensland and corporate services. At least 12 documents hold confidential victim or witness information. No licence or passport details found in the liquor and gaming files reviewed. No evidence that Births, Deaths and Marriages, Fair Trading or Blue Card and worker screening data was accessed.",
 "actor": "Not identified.",
 "systems": "Access cut off; court case-management systems were not affected. By 12 Dec about 81% of the documents had been analysed. Some Queensland government websites, including Blue Card Services, were briefly taken offline while Microsoft patches were applied. Minister Steve Minnikin apologised.",
 "cause": "Social engineering over Microsoft Teams. On Wednesday 9 Dec seven justice department staff were called on Teams by someone impersonating a member of the IT team. One staff member shared their screen and login details, and file downloads began shortly afterwards. This matches the fake-IT-support scam the ASD warned businesses about on 11 Dec. The government says there is no link to the actively exploited Microsoft .NET flaw. Treat unexpected IT support calls, especially on Teams, with suspicion and verify through a known number.",
@@ -2566,14 +2578,14 @@ footer a{color:var(--mint)}
 },
 {
 "id": "sparky",
-"org": "Sparky Direct and other stores (via Bazaarvoice)",
+"org": "Sparky Direct, Bondi Sands, Designer Appliances and other stores (via Bazaarvoice)",
 "sector": "Retail",
 "detected": "2026-11-24",
 "disclosed": "2026-12-03",
 "status": "operating",
 "conf": "Confirmed",
-"sum": "Online electrical retailer Sparky Direct emailed customers after some of their order details were copied at Bazaarvoice, the outside company that handles its product reviews. The attacker put the data online on 9 December. An Australian incident register also lists Bondi Sands and Designer Appliances as affected.",
-"affected": "About 17,300 Sparky Direct customers emailed",
+"sum": "Online electrical retailer Sparky Direct emailed customers after some of their order details were copied at Bazaarvoice, the outside company that handles its product reviews. The attacker put the data online on 9 December. Tanning brand Bondi Sands and retailer Designer Appliances published similar notices dated 15 December, according to an Australian incident register.",
+"affected": "About 17,300 Sparky Direct customers emailed; Bondi Sands and Designer Appliances have not given numbers",
 "n": 17300,
 "data": "Email address, first name, order number and order total, approximate city and state, and part of the IP address. Not passwords, card or bank details. Not street addresses or phone numbers.",
 "actor": "Not identified.",
@@ -2906,6 +2918,31 @@ footer a{color:var(--mint)}
 ]
 },
 {
+"id": "precaution-dec",
+"org": "Victorian Water Register, Powerlink Queensland, RACGP and Queensland Housing (precautionary)",
+"sector": "Various",
+"detected": "",
+"disclosed": "2026-12-10",
+"status": "disrupted",
+"conf": "No breach reported",
+"sum": "Several public bodies switched off websites or online services as a precaution during the wave of attacks, with no data theft reported at any of them. They are Victoria's water trading register, electricity network owner Powerlink Queensland, the doctors' college RACGP and Queensland's housing department.",
+"affected": "None reported",
+"n": 0,
+"data": "No data breach has been reported.",
+"actor": "None.",
+"systems": "Victorian Water Register: the My Water and Broker Portal services are still offline with no restore date, and Goulburn-to-Murray water trades are being taken by email from 9am Wednesday 16 December to 5pm Friday 18 December (AEDT). Powerlink Queensland: website offline since about 12 December and still listed as offline on 14 December; electricity supply not affected. Queensland Department of Housing and Public Works: one system isolated and some online services switched off; people needing housing help can call the 24-hour Homeless Hotline on 1800 474 753. RACGP: public website back by 15 December.",
+"cause": "Precautionary shutdowns. Victoria's environment department says the water register was closed over a software security issue and it found no evidence of compromise. It is not clear whether anyone got into the isolated Queensland housing system, but the government says there is no evidence of data theft.",
+"vec": [
+"Precautionary"
+],
+"src": [
+[
+"Australian cyber incident register",
+"https://cyberincidents.au/"
+]
+]
+},
+{
 "id": "ozbeanz",
 "org": "ozBeanz (Gold Coast hosting provider)",
 "sector": "Technology",
@@ -2941,9 +2978,9 @@ footer a{color:var(--mint)}
 "disclosed": "2026-12-05",
 "status": "unclear",
 "conf": "Claims only",
-"sum": "Smaller Australian businesses listed on ransomware and extortion leak sites, none confirmed: Progas (LPG parts, VIC) and Pascon Group (Melbourne home builder) by M3RX on 4 Dec; Zamsky Yao Chartered Accountants (VIC) by Qilin on 5 Dec; Velocity Trade by 2027 Dataleaks on 6 Dec; auto parts retailer Repco (AU/NZ) by N0n on 7 Dec, with the listing referencing shopper search sessions; Langdon Ingredients (H.J. Langdon & Co, food ingredients) by Aurora on 8 Dec, with a countdown to publish on 14 Dec; and cgw.com.au, the web domain used by Brisbane law firm Cooper Grace Ward, by 2027 Dataleaks on 14 Dec (the firm has not commented).",
+"sum": "Smaller Australian businesses listed on ransomware and extortion leak sites, none confirmed: Progas (LPG parts, VIC) and Pascon Group (Melbourne home builder) by M3RX on 4 Dec; Zamsky Yao Chartered Accountants (VIC) by Qilin on 5 Dec; Velocity Trade by 2027 Dataleaks on 6 Dec; auto parts retailer Repco (AU/NZ) by N0n on 7 Dec, with the listing referencing shopper search sessions; Langdon Ingredients (H.J. Langdon & Co, food ingredients) by Aurora on 8 Dec, with a countdown to publish on 14 Dec; and cgw.com.au, the web domain used by Brisbane law firm Cooper Grace Ward, by 2027 Dataleaks on 14 Dec; and national law firm Macpherson Kelley, also by 2027 Dataleaks on 14 Dec. No public comment from either law firm was found.",
 "affected": "Not known",
-"data": "Mostly no stolen data published yet; Repco listing hints at website search/session data (unverified).",
+"data": "Mostly no stolen data published yet; The group says its Macpherson Kelley files include staff pay and employment records for about 1,291 people, client legal and property files and finance workbooks, and ransomware.live marks that listing as published (unverified). Repco listing hints at website search/session data (unverified).",
 "actor": "M3RX; Qilin; 2027 Dataleaks; N0n; Aurora. All claims unverified.",
 "systems": "Not stated.",
 "cause": "",
@@ -2962,6 +2999,10 @@ footer a{color:var(--mint)}
 [
 "ransomware.live (cgw.com.au, 14 Dec)",
 "https://www.ransomware.live/map/AU"
+],
+[
+"ransomware.live (Macpherson Kelley, 14 Dec)",
+"https://www.ransomware.live/id/TWFjcGhlcnNvbiBLZWxsZXlAMjAyNyBEYXRhbGVha3M"
 ]
 ],
 "detected": "",
@@ -3724,7 +3765,7 @@ footer a{color:var(--mint)}
 "actors": [
 {
 "n": "2027 Dataleaks",
-"t": "Extortion crew focused on health and aged care, active since 6 Dec; ransomware.live now counts 43 victims, at least 12 of them Australian. Has listed Monash IVF, Cabrini, 4Cyte, Estia, Regis, Albury Wodonga Health, ForHealth, Mind Australia, Latrobe Community Health, Everlight Radiology, plus Arnold Thomas & Becker and Velocity Trade. Steals data and threatens to publish rather than encrypting systems. Deadlines for most of the 7 Dec listings passed early Fri 11 Dec. After its 9am AEDT Sun 13 Dec deadline, Monash IVF confirmed the group had published patient data online, despite a NSW Supreme Court injunction banning anyone from sharing it. The Estia listing was removed from the leak site on 11 Dec, and Albury-Wodonga Health was posted again on or after 11 Dec. Mind Australia confirmed on 14 Dec that there was unauthorised access to its systems. Other claims unverified. On 14 Dec it listed cgw.com.au, the domain of Brisbane law firm Cooper Grace Ward (unverified). Cyber Daily reports it has posted files it says came from injury law firm Arnold Thomas & Becker, including sensitive client enquiries (unverified; the firm has not commented)."
+"t": "Extortion crew focused on health and aged care, active since 6 Dec; ransomware.live now counts 45 victims, at least 12 of them Australian. Has listed Monash IVF, Cabrini, 4Cyte, Estia, Regis, Albury Wodonga Health, ForHealth, Mind Australia, Latrobe Community Health, Everlight Radiology, plus Arnold Thomas & Becker and Velocity Trade. Steals data and threatens to publish rather than encrypting systems. Deadlines for most of the 7 Dec listings passed early Fri 11 Dec. After its 9am AEDT Sun 13 Dec deadline, Monash IVF confirmed the group had published patient data online, despite a NSW Supreme Court injunction banning anyone from sharing it. The Estia listing was removed from the leak site on 11 Dec, and Albury-Wodonga Health was posted again on or after 11 Dec. Mind Australia confirmed on 14 Dec that there was unauthorised access to its systems. Other claims unverified. On 14 Dec it listed cgw.com.au, the domain of Brisbane law firm Cooper Grace Ward, and national law firm Macpherson Kelley (both unverified). Cyber Daily reports it has posted files it says came from injury law firm Arnold Thomas & Becker, including sensitive client enquiries (unverified; the firm has not commented)."
 },
 {
 "n": "KrimCo",
