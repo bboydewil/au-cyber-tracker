@@ -310,7 +310,7 @@ footer a{color:var(--mint)}
 
 <script id="data" type="application/json">
 {
-"updated": "2026-12-16T17:52:00+10:00",
+"updated": "2026-12-16T20:51:00+10:00",
 "log": [
 {
 "d": "2026-12-10",
@@ -443,6 +443,10 @@ footer a{color:var(--mint)}
 {
 "d": "2026-12-16",
 "t": "17:52 – Woolworths tells the ASX online shopping will not return until the new year, and then in stages. Added Alliance Aviation (a small amount of staff and contractor information; flights unaffected), media and arts union MEAA (some member details, through a technology provider and a known Microsoft flaw) and an earlier one missed until now: My Aged Care, where a provider viewed client records after referrals had closed (a privacy breach, not a hack). Latrobe Community Health says data about some clients or staff has been published online. Wolters Kluwer added to the November claims card (Australian impact not confirmed). No new leak-site claims seen, though ransomware.live and most specialist trackers only showed Tuesday's or this morning's copies, and the ASD alerts page could not be opened."
+},
+{
+"d": "2026-12-16",
+"t": "20:51 – Added Corrective Services NSW: its Just Connect booking system was breached, reportedly through an unsecured API, exposing more than 500,000 sets of data about current and past offenders. Estia Health and Regis Healthcare have confirmed stolen data was published online, and law firm Arnold Thomas & Becker has confirmed an incident affecting four clients. The Sydney Morning Herald reports data has been stolen from at least 10 Victorian health providers this month. Woolworths online still offline until the new year. No new leak-site claims seen, though ransomware.live and most specialist trackers only showed Tuesday's or earlier copies, and the ASD alerts page could not be opened."
 }
 ],
 "gov": [
@@ -750,6 +754,39 @@ footer a{color:var(--mint)}
 ]
 },
 {
+"id": "csnsw",
+"org": "Corrective Services NSW (Just Connect)",
+"sector": "Government",
+"detected": "",
+"disclosed": "2026-12-16",
+"status": "unclear",
+"conf": "Confirmed",
+"sum": "The NSW Government confirmed a breach of Just Connect, the Corrective Services system used for online training and visitation bookings. The data taken relates to current and past offenders.",
+"affected": "More than 500,000 unique sets of data about current and past offenders (records, not necessarily people)",
+"n": 500000,
+"data": "Information about current and past offenders. The exact details exposed have not been found in reports so far. The commissioner says no sensitive data about offenders in protective custody was breached.",
+"actor": "Not identified.",
+"systems": "The intruder probably had access for about nine hours before the breach was contained. Whether Just Connect bookings are affected has not been found in reports so far. It is the latest in a run of attacks on NSW agencies, after Legal Aid NSW, NSW Police and TAFE NSW.",
+"cause": "Reported as an unsecured API: a connection that lets computer systems exchange data was left without proper protection, so an outsider could pull information out through it. How it came to be unsecured has not been explained.",
+"vec": [
+"Unsecured API"
+],
+"src": [
+[
+"ABC live updates 16 Dec",
+"https://www.abc.net.au/news/2026-12-16/nsw-ai-threat-legal-aid-nsw-police-cyber-attack/107505080#live-blog-post-369610"
+],
+[
+"SBS News video 16 Dec",
+"https://www.sbs.com.au/news/video/offenders-details-exposed-in-latest-cyber-attack/v0wuocjrl"
+],
+[
+"Australian cyber incidents log",
+"https://thisisfine.moe/"
+]
+]
+},
+{
 "id": "alliance",
 "org": "Alliance Aviation Services (Alliance Airlines)",
 "sector": "Aviation",
@@ -947,7 +984,7 @@ footer a{color:var(--mint)}
 "sum": "The regional Victorian health service says someone gained unauthorised access to internal information. It became aware of the incident on 3 December.",
 "affected": "Not yet known",
 "n": 0,
-"data": "Not yet known; Bendigo Health is still investigating what information was involved and who may be affected.",
+"data": "Not yet known; Bendigo Health is still investigating what information was involved and who may be affected. The Sydney Morning Herald reported on 16 December that patient data was stolen and released online; no statement from Bendigo Health confirming that was found.",
 "actor": "Not identified.",
 "systems": "No disruption to patient care, and patients should keep their appointments. Bendigo Health has strengthened its security and is working with cyber security experts and authorities.",
 "cause": "Not confirmed by Bendigo Health. The Sydney Morning Herald reports it was targeted in the same way as Austin Health, by people posing as IT staff.",
@@ -955,6 +992,10 @@ footer a{color:var(--mint)}
 "Undisclosed"
 ],
 "src": [
+[
+"SMH via KhanList 16 Dec",
+"https://khanlist.com/story/sensitive-patient-data-stolen-as-victorias-health-system-cbe2b2de"
+],
 [
 "Bendigo Health 7 Dec",
 "https://bendigohealth.org.au/news/page/2849"
@@ -1349,7 +1390,7 @@ footer a{color:var(--mint)}
 "sum": "The hospital confirmed unauthorised access to internal information and says it is part of a broader campaign targeting Victorian health services.",
 "affected": "Not yet known",
 "n": 0,
-"data": "Not yet known; the hospital is still working out what information may have been accessed and who may be affected.",
+"data": "Not yet known; the hospital is still working out what information may have been accessed and who may be affected. The Sydney Morning Herald reported on 16 December that patient data was stolen and released online; no statement from the hospital confirming that was found.",
 "actor": "Not identified. The hospital links it to a wider campaign against Victorian health services but has not named a group.",
 "systems": "Contained, with no impact on hospital operations. Limited to the Melbourne hospital; no evidence other St Vincent's sites were affected. Authorities have been notified and further updates are promised.",
 "cause": "Not confirmed by the hospital. The Sydney Morning Herald reports it was targeted in the same way as Austin Health, by people posing as IT staff.",
@@ -1357,6 +1398,10 @@ footer a{color:var(--mint)}
 "Undisclosed"
 ],
 "src": [
+[
+"SMH via KhanList 16 Dec",
+"https://khanlist.com/story/sensitive-patient-data-stolen-as-victorias-health-system-cbe2b2de"
+],
 [
 "SMH via KioskNews 15 Dec",
 "https://kiosknews.app/article/7553909401016f87"
@@ -1454,18 +1499,22 @@ footer a{color:var(--mint)}
 "detected": "",
 "disclosed": "2026-12-06",
 "status": "unclear",
-"conf": "Claim only (leak site)",
-"sum": "The extortion group 2027 Dataleaks claims to hold internal records from the Melbourne personal injury law firm and has posted files online. The firm has not confirmed a breach and had not responded to Cyber Daily's questions.",
-"affected": "Not known; attackers claim a client enquiry list with more than 21,000 entries",
-"n": 0,
-"data": "Attackers claim client enquiries about workplace injuries, medical negligence and sexual abuse, medical reports, staff contact lists and shared account passwords (unverified).",
+"conf": "Confirmed",
+"sum": "The Melbourne personal injury law firm has confirmed a cyber incident in which an outside party got access, and says personal documents of four clients were compromised. The extortion group 2027 Dataleaks claims to hold far more and has posted files online.",
+"affected": "Four clients, according to the firm; attackers claim a client enquiry list with more than 21,000 entries (unverified)",
+"n": 4,
+"data": "The firm says the information was limited to contact details and some information about clients' enquiries or claims. The attackers claim much more, including medical reports, staff contact lists and shared account passwords (unverified).",
 "actor": "2027 Dataleaks (claim, unverified).",
-"systems": "No public statement found from the firm.",
+"systems": "The firm has not reported any disruption to its services.",
 "cause": "",
 "vec": [
 "Undisclosed"
 ],
 "src": [
+[
+"SMH via KhanList 16 Dec",
+"https://khanlist.com/story/sensitive-patient-data-stolen-as-victorias-health-system-cbe2b2de"
+],
 [
 "Cyber Daily 15 Dec",
 "https://www.cyberdaily.au/security/14586-exclusive-injury-lawyers-arnold-thomas-becker-hit-by-alleged-2027-dataleaks-cyberattack"
@@ -2292,7 +2341,7 @@ footer a{color:var(--mint)}
 "disclosed": "2026-12-04",
 "status": "operating",
 "conf": "Confirmed",
-"sum": "Aged care operator told the ASX of a cyber incident found on 1 Dec.",
+"sum": "Aged care operator told the ASX of a cyber incident found on 1 Dec, and has since confirmed that data was stolen and published online.",
 "affected": "Not disclosed",
 "n": 0,
 "data": "Limited employee, resident and visitor data. No clinical, identity or government ID data, per Regis.",
@@ -2303,6 +2352,10 @@ footer a{color:var(--mint)}
 "Undisclosed"
 ],
 "src": [
+[
+"SMH via KhanList 16 Dec",
+"https://khanlist.com/story/sensitive-patient-data-stolen-as-victorias-health-system-cbe2b2de"
+],
 [
 "IronSights",
 "https://ironsights.com.au/australian-data-breach-tracker/2026"
@@ -2349,18 +2402,22 @@ footer a{color:var(--mint)}
 "detected": "",
 "disclosed": "2026-12-06",
 "status": "operating",
-"conf": "Claimed · being assessed",
-"sum": "An unauthorised party claims to hold company files; Estia is assessing the extent.",
+"conf": "Confirmed",
+"sum": "The aged care operator has confirmed that its data was stolen and published online. It has not said how much was taken.",
 "affected": "~15,000 files (attacker claim)",
 "n": 0,
-"data": "Claimed to include sensitive patient records and financial information.",
-"actor": "2027 Dataleaks (claim). It had said it would publish the files by 14 Dec, but ransomware.live shows the group's leak-site post was removed on 11 Dec; the reason is not known.",
-"systems": "Care operations continuing.",
+"data": "Estia has not said what was taken. The attackers claimed the files include sensitive patient records and financial information (unverified).",
+"actor": "2027 Dataleaks (claim). ransomware.live showed the group's leak-site post was removed on 11 Dec, but Estia has since confirmed data was published online.",
+"systems": "Care operations continuing. Estia is seeking a court injunction to stop the data being accessed, shared or promoted further, and its chief executive has acknowledged the distress to residents and staff.",
 "cause": "",
 "vec": [
 "Undisclosed"
 ],
 "src": [
+[
+"SMH via KhanList 16 Dec",
+"https://khanlist.com/story/sensitive-patient-data-stolen-as-victorias-health-system-cbe2b2de"
+],
 [
 "ransomware.live (Estia listing)",
 "https://www.ransomware.live/id/RXN0aWEgSGVhbHRoIFB0eSBMdGRAMjAyNyBEYXRhbGVha3M"
@@ -4035,7 +4092,7 @@ footer a{color:var(--mint)}
 "actors": [
 {
 "n": "2027 Dataleaks",
-"t": "Extortion crew focused on health and aged care, active since 6 Dec; ransomware.live now counts 45 victims, at least 12 of them Australian. Has listed Monash IVF, Cabrini, 4Cyte, Estia, Regis, Albury Wodonga Health, ForHealth, Mind Australia, Latrobe Community Health, Everlight Radiology, plus Arnold Thomas & Becker and Velocity Trade. Steals data and threatens to publish rather than encrypting systems. Deadlines for most of the 7 Dec listings passed early Fri 11 Dec. After its 9am AEDT Sun 13 Dec deadline, Monash IVF confirmed the group had published patient data online, despite a NSW Supreme Court injunction banning anyone from sharing it. The Estia listing was removed from the leak site on 11 Dec, and Albury-Wodonga Health was posted again on or after 11 Dec. Mind Australia confirmed on 14 Dec that there was unauthorised access to its systems. Other claims unverified. On 14 Dec it listed cgw.com.au, the domain of Brisbane law firm Cooper Grace Ward, and national law firm Macpherson Kelley (both unverified). Cyber Daily reports it has posted files it says came from injury law firm Arnold Thomas & Becker, including sensitive client enquiries (unverified; the firm has not commented)."
+"t": "Extortion crew focused on health and aged care, active since 6 Dec; ransomware.live now counts 45 victims, at least 12 of them Australian. Has listed Monash IVF, Cabrini, 4Cyte, Estia, Regis, Albury Wodonga Health, ForHealth, Mind Australia, Latrobe Community Health, Everlight Radiology, plus Arnold Thomas & Becker and Velocity Trade. Steals data and threatens to publish rather than encrypting systems. Deadlines for most of the 7 Dec listings passed early Fri 11 Dec. After its 9am AEDT Sun 13 Dec deadline, Monash IVF confirmed the group had published patient data online, despite a NSW Supreme Court injunction banning anyone from sharing it. The Estia listing was removed from the leak site on 11 Dec, and Albury-Wodonga Health was posted again on or after 11 Dec. Mind Australia confirmed on 14 Dec that there was unauthorised access to its systems. Other claims unverified. On 14 Dec it listed cgw.com.au, the domain of Brisbane law firm Cooper Grace Ward, and national law firm Macpherson Kelley (both unverified). Cyber Daily reports it has posted files it says came from injury law firm Arnold Thomas & Becker, including sensitive client enquiries (unverified); on 16 Dec the firm was reported as confirming an incident affecting four clients. Estia Health and Regis Healthcare have also confirmed their data was stolen and published online."
 },
 {
 "n": "KrimCo",
@@ -4051,7 +4108,7 @@ footer a{color:var(--mint)}
 },
 {
 "n": "Unattributed",
-"t": "No group has been named for NAB's DDoS, Bunnings, David Jones, Virgin Australia, the University of Sydney, the Attorney-General's Department, the Tasmanian Government, the Queensland Justice Department's Teams impersonator, Origin's 1Bill, AFG, the ACNC, Workforce Health Assessors, Austin Health, Bendigo Health, Legal Aid NSW, NSW Police, TAFE NSW, nib Travel (World Nomads), Universal Store, Alliance Aviation, MEAA, St Vincent's Hospital Melbourne, DoorDash or most others. Forum seller KrimCo is offering data it says came from Australia Post (unverified). The PM has said agencies see no sign of a state actor so far, and on 16 Dec said investigations are focused on criminal elements; Burke says there is no single source behind the biggest attacks and that the ASD holds significant information on who the hackers are but is withholding it. Treasurer Chalmers says several actors are at work, possibly a mix of state and non-state."
+"t": "No group has been named for NAB's DDoS, Bunnings, David Jones, Virgin Australia, the University of Sydney, the Attorney-General's Department, the Tasmanian Government, the Queensland Justice Department's Teams impersonator, Origin's 1Bill, AFG, the ACNC, Workforce Health Assessors, Austin Health, Bendigo Health, Legal Aid NSW, Corrective Services NSW, NSW Police, TAFE NSW, nib Travel (World Nomads), Universal Store, Alliance Aviation, MEAA, St Vincent's Hospital Melbourne, DoorDash or most others. Forum seller KrimCo is offering data it says came from Australia Post (unverified). The PM has said agencies see no sign of a state actor so far, and on 16 Dec said investigations are focused on criminal elements; Burke says there is no single source behind the biggest attacks and that the ASD holds significant information on who the hackers are but is withholding it. Treasurer Chalmers says several actors are at work, possibly a mix of state and non-state."
 }
 ]
 }
