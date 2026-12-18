@@ -508,7 +508,7 @@ $('allbtn').addEventListener('click',()=>{showAll=true;render()});
 $('lat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showAll=true;q='';$('q').value='';f='all';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'));render();const c=document.getElementById('c-'+b.dataset.id);if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* version stamp: layout version + data timestamp + where this copy is served from */
-const PAGE_VERSION='v2.4 · 18 Dec 2026';
+const PAGE_VERSION='v2.4.1 · 18 Dec 2026';
 {const du=new Date(D.updated).toLocaleString('en-AU',{timeZone:'Australia/Brisbane',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
  const host=/(pavelchmelar\.com\.au|cyberattacks\.(au|nz))$/.test(location.hostname)?'live site':/github\.io$/.test(location.hostname)?'GitHub Pages':location.protocol==='file:'?'local file':'claude.ai preview';
  $('ver').textContent=`Page ${PAGE_VERSION} · Data ${du} AEST · ${D.incidents.length} records · ${host}`;}
@@ -550,9 +550,11 @@ const BD_USER='cybernews';
 $('nlform').addEventListener('submit',e=>{e.preventDefault();const em=$('nlemail').value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('nlmsg').textContent='Please enter a valid email.';return}
   if(!BD_USER){$('nlmsg').textContent='Draft: sign-up is not connected yet.';return}
-  const f=document.createElement('form');f.method='post';f.action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BD_USER);f.target='_blank';
-  for(const [k,v] of [['email',em],['embed','1']]){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)}
-  document.body.appendChild(f);f.submit();f.remove();$('nlmsg').textContent='Thanks! Check your inbox to confirm.';$('nlemail').value=''});
+  const btn=$('nlform').querySelector('button');btn.disabled=true;$('nlmsg').textContent='Sending…';
+  fetch('https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BD_USER),{method:'POST',mode:'no-cors',body:new URLSearchParams({email:em,embed:'1'})})
+   .then(()=>{$('nlform').querySelector('.nlrow').style.display='none';$('nlform').querySelector('label').style.display='none';$('nlmsg').innerHTML='<b>Almost done.</b> Check your inbox and click the link in the confirmation email. Nothing after a few minutes? Check your spam folder.';$('nlemail').value=''})
+   .catch(()=>{$('nlmsg').textContent='Something went wrong. Please try again in a minute.'})
+   .finally(()=>{btn.disabled=false})});
 /* supplier watch interest */
 const swm=$('swm');let swLast=null;
 const openSw=()=>{swLast=document.activeElement;swm.hidden=false;swm.querySelector('input').focus()};
