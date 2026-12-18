@@ -188,16 +188,46 @@ details.more{margin-top:6px}details.more>summary{cursor:pointer;color:var(--teal
       <div class="eyeb">Running a business?</div>
       <p class="big"><span id="supn"></span> <span class="of" id="supof"></span></p>
       <p id="mid"></p>
-      <a class="gbtn" href="#business">Check your exposure</a>
+      <a class="gbtn" href="check/">Take the 3-minute CYBER CHECK</a>
     </div>
     <div class="dcard pro">
-      <div class="eyeb">IT or security professional?</div>
-      <h3>Get the analyst feed</h3>
-      <p>Filterable breakdowns by attack vector, sector and threat group, weekly trends, ASD advisories, and CSV and briefing exports. Refreshed every 3 hours, 6am to 9pm Brisbane time.</p>
-      <button type="button" class="dbtn" id="openpro">Request access</button>
+      <div class="eyeb">Supplier watchdog <span class="new">New</span></div>
+      <h3>Know when your suppliers get hacked</h3>
+      <p>Payroll, accounting, booking, your IT provider: when one of them is hit, your data can go with it. Supplier watchdog alerts you the same day and tells you what to check.</p>
+      <button type="button" class="dbtn opensw">Request access to watchdog</button>
     </div>
   </div>
 </div></section>
+
+<style>
+.nl{background:light-dark(#eaf6f4,#0d2e37);padding-top:44px;padding-bottom:44px}
+.nlg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.nl h2{margin:8px 0 8px;font-size:clamp(24px,3vw,32px);font-weight:800;color:light-dark(var(--ink),#fff)}
+.nl .lead2{margin:0;font-size:16px;max-width:54ch}
+.nl ul{margin:12px 0 0;padding-left:18px;font-size:15px}.nl li{margin:3px 0}
+.nlf{display:flex;flex-direction:column;gap:10px}
+.nlrow{display:flex;gap:8px;flex-wrap:wrap}
+.nlrow input{flex:1 1 220px;min-height:48px;padding:0 16px;font:16px inherit;font-family:inherit;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--tx)}
+.nlrow input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.nlrow .gbtn{flex:none}
+.nlsm{font-size:13px;color:var(--gr);margin:0}
+.nlmsg{font-size:14.5px;margin:0;min-height:1.2em}
+@media(max-width:760px){.nlg{grid-template-columns:1fr}}
+</style>
+<section class="band nl" id="newsletter"><div class="wrap"><div class="nlg">
+  <div>
+    <div class="eyeb">Weekly update</div>
+    <h2>Get the week's breaches in one short email</h2>
+    <p class="lead2">Every Friday: who was hit, whether you need to do anything, and which scams to expect. Two minutes to read.</p>
+    <ul><li>Plain English, no jargon</li><li>A short section for businesses on supplier breaches</li><li>One email a week, unsubscribe any time</li></ul>
+  </div>
+  <form class="nlf" id="nlform" novalidate>
+    <label for="nlemail" style="font-weight:600">Your email</label>
+    <div class="nlrow"><input id="nlemail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="gbtn" type="submit">Subscribe</button></div>
+    <p class="nlmsg" id="nlmsg" aria-live="polite"></p>
+    <p class="nlsm">You'll get a confirmation email first. Your address is only used for this update and never shared.</p>
+  </form>
+</div></div></section>
 
 <style>
 .prot{background:light-dark(#f4fbfb,#0a2730)}
@@ -244,6 +274,9 @@ details.more{margin-top:6px}details.more>summary{cursor:pointer;color:var(--teal
 .ccard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:clamp(22px,3vw,34px)}
 .ccard h3{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:12px 0 12px}
 .ccard>p{color:rgba(255,255,255,.8);font-size:16px;margin:0 0 24px}
+.ccard .pre{margin:14px 0 0;font-size:14.5px}.ccard .pre a{color:var(--mint);font-weight:600}
+.anl{margin:36px 0 0;font-size:14.5px;color:rgba(255,255,255,.7)}
+.anl button{all:unset;cursor:pointer;color:var(--mint);font-weight:600;padding:6px 0}.anl button:hover{text-decoration:underline;text-underline-offset:3px}.anl button:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:4px}
 .ccard .direct{font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.62);margin:22px 0 12px}
 .methods{display:flex;gap:10px;flex-wrap:wrap}
 .method{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;min-height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:500;color:#fff;cursor:pointer;transition:.25s;text-decoration:none;background:none;font-family:inherit;overflow-wrap:anywhere}
@@ -252,6 +285,23 @@ details.more{margin-top:6px}details.more>summary{cursor:pointer;color:var(--teal
 .method svg{width:15px;height:15px;stroke:var(--mint);fill:none;stroke-width:2;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;padding:14px 26px;min-height:48px;border-radius:999px;border:0;cursor:pointer;color:#fff;background:var(--grad);box-shadow:0 8px 24px -8px rgba(31,178,132,.55);text-decoration:none;font-family:inherit}
 .btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.svch{margin:30px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.tile{position:relative;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.03)}
+.tile>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 12px;color:#fff;font-size:13.5px;white-space:nowrap}.tile>summary b{font-weight:600;white-space:normal;line-height:1.25}
+.tile>summary::-webkit-details-marker{display:none}
+.tile>summary::after{content:'+';margin-left:auto;color:var(--mint);font-weight:700;font-size:18px}.tile[open]>summary::after{content:'\2212'}
+.tile>summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:12px}
+.tile svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--mint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile p{margin:0;padding:0 12px 12px 41px;font-size:14px;color:rgba(255,255,255,.78);line-height:1.5}
+.tile .swbtn{margin:0 12px 12px 41px;display:inline-block;font-size:14px}
+.tile .new{position:absolute;top:-8px;right:10px;font-size:9px;line-height:1.5;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--mint);border-radius:4px;padding:0 5px}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+.anl{display:flex;align-items:center;justify-content:center;text-align:center;gap:12px;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px;padding:14px 18px!important;background:rgba(255,255,255,.03)}.anl span{flex:0 1 auto}.anl button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.anl button svg{width:18px;height:18px}.anl svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--mint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pro .new{-webkit-text-fill-color:var(--ink);background-clip:border-box;-webkit-background-clip:border-box;letter-spacing:.06em}
+.pro .new,.sw .new{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--mint);border-radius:5px;padding:1px 6px;vertical-align:2px}
+.swbtn{all:unset;cursor:pointer;display:inline;padding:8px 0;color:var(--mint);font-weight:700;font-size:14.5px}
+.swbtn:hover{text-decoration:underline;text-underline-offset:3px}.swbtn:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:4px}
 @media(max-width:760px){.pitch{grid-template-columns:1fr}}
 </style>
 <section class="band cta" id="business"><div class="wrap">
@@ -261,15 +311,17 @@ details.more{margin-top:6px}details.more>summary{cursor:pointer;color:var(--teal
       <h2>Could your business be next on this list?</h2>
       <p id="ctaline">Most breaches here started somewhere ordinary: a supplier's system, a tricked staff member, or software nobody patched. I help growing businesses find and fix those gaps before attackers do.</p>
       <p class="speed">And attacks have sped up sharply. Once inside, criminals now typically spread to other systems in about 30 minutes, and the fastest steal data in just over an hour. <span class="srcn">Sources: <a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/" target="_blank" rel="noopener">CrowdStrike 2026</a>, <a href="https://www.paloaltonetworks.com/blog/2026/02/unit-42-global-ir-report" target="_blank" rel="noopener">Unit 42 2026</a></span></p>
-    <div class="svc">
-      <div><b>Security health check</b>A plain-English review of your systems, accounts and backups, with a short fix list.</div>
-      <div><b>Supplier risk review</b>Which outside providers hold your customer data, and what happens if they're breached.</div>
-      <div><b>Incident readiness</b>A simple plan for the first 24 hours: who to call, what to switch off, what to tell customers.</div>
+    <div class="eyeb svch">How I can help</div>
+    <div class="tiles">
+      <details class="tile"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg><b>Security health check</b></summary><p>A plain-English review of your systems, accounts and backups, with a short fix list.</p></details>
+      <details class="tile"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg><b>Supplier risk review</b></summary><p>Which outside providers hold your customer data, and what happens if they are breached.</p></details>
+      <details class="tile"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><b>Incident readiness</b></summary><p>A simple plan for the first 24 hours: who to call, what to switch off, what to tell customers.</p></details>
+      <details class="tile"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b>Supplier watchdog</b><span class="new">New</span></summary><p>A same-day alert when a supplier your business relies on is hacked, with what to check.</p><button type="button" class="swbtn opensw">Request access to watchdog →</button></details>
     </div>
 
     </div>
     <div class="ccard" id="contact">
-      <div class="eyeb">Check your exposure</div>
+      <div class="eyeb">Free security chat</div>
       <h3>Not sure where your business stands?</h3>
       <p>Book a free 30-minute security chat. We'll go through what this wave of breaches means for you: the suppliers holding your data, your accounts and your backups. You'll leave knowing your biggest gap.</p>
       <a class="gbtn" href="https://calendly.com/pavelchmelar/30min" target="_blank" rel="noopener">Book a free security chat</a>
@@ -281,6 +333,7 @@ details.more{margin-top:6px}details.more>summary{cursor:pointer;color:var(--teal
     </div>
     </div>
   </div>
+  <p class="anl"><span>IT or security professional? Get filterable breakdowns by attack vector, sector and threat group, with CSV exports. <button type="button" id="openpro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Request the analyst feed →</button></span></p>
 </div></section>
 
 <style>
@@ -330,6 +383,23 @@ footer a{color:var(--mint)}
       <button type="submit" class="btn" style="border:0;cursor:pointer">Request access</button>
     </form>
     <div id="prodone" hidden></div>
+  </div>
+</div>
+
+<div class="modal" id="swm" role="dialog" aria-modal="true" aria-labelledby="swh" hidden>
+  <div class="mbox">
+    <button type="button" class="x2" id="closesw" aria-label="Close">×</button>
+    <p class="eb">Supplier watchdog</p>
+    <h3 id="swh">Know when your suppliers get hacked</h3>
+    <p id="swintro">Leave your email and I'll get back to you with how it works and what it costs. You don't need a supplier list to start: I'll help you put it together.</p>
+    <form id="swform" novalidate>
+      <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Business name <span style="font-weight:400;color:var(--gr)">(optional)</span><input name="org" autocomplete="organization"></label>
+      <label class="cb"><input type="checkbox" name="ok" required> I agree to be contacted by Pavel Chmelar about Supplier watchdog. No spam, no sharing.</label>
+      <p class="err" id="swerr" aria-live="polite"></p>
+      <button type="submit" class="btn" style="border:0;cursor:pointer">Request access</button>
+    </form>
+    <div id="swdone" hidden></div>
   </div>
 </div>
 
@@ -438,7 +508,7 @@ $('allbtn').addEventListener('click',()=>{showAll=true;render()});
 $('lat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showAll=true;q='';$('q').value='';f='all';$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'));render();const c=document.getElementById('c-'+b.dataset.id);if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* version stamp: layout version + data timestamp + where this copy is served from */
-const PAGE_VERSION='v2.3 · 18 Dec 2026';
+const PAGE_VERSION='v2.4 · 18 Dec 2026';
 {const du=new Date(D.updated).toLocaleString('en-AU',{timeZone:'Australia/Brisbane',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
  const host=/(pavelchmelar\.com\.au|cyberattacks\.(au|nz))$/.test(location.hostname)?'live site':/github\.io$/.test(location.hostname)?'GitHub Pages':location.protocol==='file:'?'local file':'claude.ai preview';
  $('ver').textContent=`Page ${PAGE_VERSION} · Data ${du} AEST · ${D.incidents.length} records · ${host}`;}
@@ -474,7 +544,30 @@ $('proform').addEventListener('submit',async e=>{e.preventDefault();const f=e.cu
 /* mid-page business nudge, computed from the data */
 function nudge(){const kc=I.filter(x=>x.cause&&!x.vec.includes('Undisclosed'));const sup=kc.filter(x=>x.vec.includes('Third-party supplier')).length;
 $('supn').textContent=sup;$('supof').textContent='of '+kc.length;
-$('mid').textContent=`Of the ${kc.length} incidents where it's known how attackers got in, ${sup} came through an outside supplier holding the company's data. Do you know which of your suppliers hold yours?`;}
+$('mid').textContent=`Of the ${kc.length} incidents where it's known how attackers got in, ${sup} came through an outside supplier holding the company's data. How exposed is your own business? Find your gaps in 3 minutes.`;}
+/* newsletter: set BD_USER to the Buttondown username once the account exists */
+const BD_USER='cybernews';
+$('nlform').addEventListener('submit',e=>{e.preventDefault();const em=$('nlemail').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('nlmsg').textContent='Please enter a valid email.';return}
+  if(!BD_USER){$('nlmsg').textContent='Draft: sign-up is not connected yet.';return}
+  const f=document.createElement('form');f.method='post';f.action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BD_USER);f.target='_blank';
+  for(const [k,v] of [['email',em],['embed','1']]){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)}
+  document.body.appendChild(f);f.submit();f.remove();$('nlmsg').textContent='Thanks! Check your inbox to confirm.';$('nlemail').value=''});
+/* supplier watch interest */
+const swm=$('swm');let swLast=null;
+const openSw=()=>{swLast=document.activeElement;swm.hidden=false;swm.querySelector('input').focus()};
+const closeSw=()=>{swm.hidden=true;if(swLast)swLast.focus()};
+document.querySelectorAll('.opensw').forEach(b=>b.addEventListener('click',openSw));$('closesw').addEventListener('click',closeSw);
+swm.addEventListener('click',e=>{if(e.target===swm)closeSw()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!swm.hidden)closeSw()});
+$('swform').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f));
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')||!d.ok){$('swerr').textContent='Please add a valid email and tick the box.';return}
+  $('swerr').textContent='';let sent=false;
+  try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({email:d.email,business:d.org||'',consent:'yes',country:C,source:'Supplier watchdog request',_subject:'Supplier watchdog request: '+(d.org||d.email)})});sent=r.ok}catch(_){}
+  f.hidden=true;$('swintro').hidden=true;const done=$('swdone');done.hidden=false;
+  if(sent){$('swh').textContent='Thanks, I\u2019ll be in touch';done.innerHTML='<p>I\u2019ll email you within one business day.</p><button type="button" class="btn okclose" id="swok">Close</button>';$('swok').addEventListener('click',closeSw)}
+  else{$('swh').textContent='Almost done';done.innerHTML='<p>The form couldn\u2019t be sent from here. Please email <span class="addr"></span> with the subject \u201cSupplier watchdog\u201d.</p>';done.querySelector('.addr').textContent=mailAddr()}
+});
 function hl(){return 'help/'+(C==='NZ'?'#nz':'#au')}
 const SC={AU:['Scamwatch','https://www.scamwatch.gov.au/'],NZ:['Netsafe','https://netsafe.org.nz/']};
 function scl(){const [n,u]=SC[C];$('scl').innerHTML=`Got a suspicious text or email? Check <a href="${u}" target="_blank" rel="noopener">${n}</a> for the latest scams.`}
