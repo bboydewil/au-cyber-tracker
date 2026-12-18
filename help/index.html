@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hit by a cyber attack? Start here · CyberAttacks.au</title>
+<meta name="claude:search" content="A one-page first-response guide for small businesses in Australia and New Zealand that have just been hit by a cyber attack. It covers the first hour, who to call in each country, what must be reported and by when, and what not to do. Dark teal page with a country switch, numbered steps and contact cards, like an emergency checklist.">
+<meta name="description" content="Just been hacked, hit by ransomware or had data stolen? What to do in the first hour, who to call in Australia and New Zealand, and what you must report.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--top:#0C2B35;--mint:#3DE8C9;--teal:#018076;--bg:light-dark(#ffffff,#0a1f26);--ink:light-dark(#0A2322,#e6f0ef);--soft:light-dark(#4d6463,#a9bdbc);--card:light-dark(#f2faf9,#112c35);--line:light-dark(#d6e6e4,#1f3f49);--warn:light-dark(#fff4e5,#2a2316);--warnline:#f0a33a;--sos:light-dark(#fdeeee,#2d1719);--sosline:#d64545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--teal)}:root[data-theme=dark] a{color:var(--mint)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:var(--mint)}}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 24px;max-width:62ch}
+section{padding:52px 0;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--top);color:#fff;padding:22px 0 56px;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.14em;font-size:15px}
+.cty{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px}
+.cty button{font:600 15px Inter,sans-serif;border:0;background:none;color:#cfe0df;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.cty button[aria-pressed=true]{background:var(--mint);color:var(--top)}
+.cty button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header h1{font-size:clamp(36px,6vw,56px);line-height:1.05;letter-spacing:-.03em;margin:44px 0 14px;max-width:16ch}
+header p{color:#cfe0df;max-width:58ch;margin:0;font-size:18px}
+.urgent{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.urgent a{display:block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-left:4px solid var(--mint);border-radius:12px;padding:16px 18px;color:#fff;text-decoration:none}
+.urgent b{display:block;font-size:24px;letter-spacing:-.01em}
+.urgent span{color:#9fb3b3;font-size:14.5px}
+.bg{position:absolute;right:-90px;top:30px;opacity:.06;width:460px;pointer-events:none}
+</style>
+<header>
+ <svg class="bg" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 84 20v28c0 22-15 38-34 45C31 86 16 70 16 48V20z" fill="none" stroke="#D1F2F1" stroke-width="7" stroke-linejoin="round"/><polyline points="28,52 40,52 46,40 54,64 60,52 72,52" fill="none" stroke="#3DE8C9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="w">
+  <div class="bar">
+   <a class="logo" href="../"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><path d="M50 8 84 20v28c0 22-15 38-34 45C31 86 16 70 16 48V20z" fill="none" stroke="#D1F2F1" stroke-width="7" stroke-linejoin="round"/><polyline points="28,52 40,52 46,40 54,64 60,52 72,52" fill="none" stroke="#3DE8C9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="brand">CYBERATTACKS.AU</span></a>
+   <div class="cty" role="group" aria-label="Country"><button id="b-au" aria-pressed="true">Australia</button><button id="b-nz" aria-pressed="false">New Zealand</button></div>
+  </div>
+  <h1>Hit by a cyber attack? Start here.</h1>
+  <p>Hacked email, ransomware, stolen customer data or money sent to a scammer. This page covers the first hour, who to call, and what the law says you must report. Keep calm and work down the list.</p>
+  <div class="urgent">
+   <a class="au" href="tel:1300292371"><b>1300 292 371</b><span>Australian Cyber Security Hotline (1300 CYBER1), 24/7</span></a>
+   <a class="au" href="tel:1800595170"><b>1800 595 170</b><span>Free small business help (IDCARE), up to 19 staff</span></a>
+   <a class="nz" href="tel:0800114115"><b>0800 114 115</b><span>NCSC New Zealand, Mon–Fri 7am–7pm</span></a>
+   <a class="nz" href="tel:0800121068"><b>0800 121 068</b><span>IDCARE New Zealand, identity and scam support</span></a>
+  </div>
+ </div>
+</header>
+
+<style>
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--top);color:var(--mint);font-weight:800;font-size:19px;display:grid;place-items:center}
+ol.steps b{display:block;font-size:18px;margin-bottom:2px}
+ol.steps p{margin:0;color:var(--soft)}
+</style>
+<section id="first-hour"><div class="w">
+ <h2>The first hour</h2>
+ <p class="lead">Do these in order. Speed matters more than getting every detail right.</p>
+ <ol class="steps">
+  <li><div><b>Disconnect, don't switch off</b><p>Unplug the network cable and turn off Wi‑Fi on affected computers. Leave them powered on: switching off can wipe evidence your IT provider needs.</p></div></li>
+  <li><div><b>Call your IT provider</b><p>Tell them what you saw and when. If you don't have one, call the free government line in the box above.</p></div></li>
+  <li><div><b>Call your bank if money is involved</b><p>If a payment went out or bank details were changed, call the bank straight away. The sooner they know, the better the chance of stopping or recalling the money.</p></div></li>
+  <li><div><b>Change passwords from a clean device</b><p>Use a phone or computer that wasn't affected. Start with email, banking and accounting, and turn on multi-factor authentication (MFA) as you go.</p></div></li>
+  <li><div><b>Keep the evidence</b><p>Screenshot the ransom note, suspicious emails and error messages. Don't delete anything, even if it looks embarrassing.</p></div></li>
+  <li><div><b>Write down a timeline</b><p>What happened, when, who noticed and what you did. You'll need it for the reports below, your insurer and your customers.</p></div></li>
+  <li><div><b>Call your cyber insurer</b><p>If you have a cyber policy, ring their claims line early. Many give you an incident response team, and some only cover costs if you call them first.</p></div></li>
+ </ol>
+</div></section>
+
+<style>
+.grid,.dont{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:560px){.dont{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.dont{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.c.sos{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--sos);border-color:var(--sosline);border-left:4px solid var(--sosline)}
+.c.sos .n{margin:0;color:var(--sosline);font-size:26px}
+.c.sos h3{margin:0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.c h3{margin:0 0 4px;font-size:17px}
+.c .n{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:6px 0 2px}
+.c p{margin:0;color:var(--soft);font-size:15px}
+.c a{font-size:15px}
+</style>
+<section id="who-to-call"><div class="w">
+ <h2>Who to call</h2>
+ <p class="lead">All free. Ring them; you don't have to work it out alone.</p>
+ <div class="grid au">
+  <div class="c"><h3>Report and get help</h3><div class="n">1300 292 371</div><p>ASD's Australian Cyber Security Centre, 24/7. Report online at <a href="https://www.cyber.gov.au/report-and-recover/report">cyber.gov.au/report</a>.</p></div>
+  <div class="c"><h3>Small business support</h3><div class="n">1800 595 170</div><p>Small Business Cyber Resilience Service, run by IDCARE. Free for sole traders and businesses with up to 19 staff. <a href="https://www.idcare.org/smallbusiness">idcare.org/smallbusiness</a></p></div>
+  <div class="c"><h3>Stolen identity or tax details</h3><div class="n">ATO</div><p>Contact the ATO if your personal or business identity or tax details were stolen. <a href="https://www.cyber.gov.au/report-and-recover/recover-from/hacking">See the ACSC hacking guide</a>.</p></div>
+  <div class="c sos"><div class="n">000</div><div><h3>Someone in danger?</h3><p>Not a cyber matter: if anyone's safety is at risk, call the police first.</p></div></div>
+ </div>
+ <div class="grid nz">
+  <div class="c"><h3>Report and get help</h3><div class="n">0800 114 115</div><p>National Cyber Security Centre (NCSC), which now includes CERT NZ. Report online at <a href="https://www.ncsc.govt.nz/report/">ncsc.govt.nz/report</a>.</p></div>
+  <div class="c"><h3>Identity and scam support</h3><div class="n">0800 121 068</div><p>IDCARE New Zealand. Free help if personal or customer details were stolen. <a href="https://www.idcare.org">idcare.org</a></p></div>
+  <div class="c"><h3>Scams and online harm</h3><div class="n">0508 638 723</div><p>Netsafe. <a href="https://netsafe.org.nz/report">netsafe.org.nz/report</a></p></div>
+  <div class="c sos"><div class="n">111</div><div><h3>Someone in danger?</h3><p>Not a cyber matter: if anyone's safety is at risk, call the police first.</p></div></div>
+ </div>
+</div></section>
+
+<style>
+.must{display:grid;gap:12px}
+.m{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.m .t{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--teal);line-height:1.1}
+:root[data-theme=dark] .m .t{color:var(--mint)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .m .t{color:var(--mint)}}
+.m .t small{display:block;font-size:13px;font-weight:600;color:var(--soft);letter-spacing:0;margin-top:4px}
+.m h3{margin:0 0 4px;font-size:17px}.m p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:560px){.m{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="must-report"><div class="w">
+ <h2>What you must report</h2>
+ <p class="lead">These are legal duties, not just good practice. If you're unsure whether they apply, report anyway and ask.</p>
+ <div class="must au">
+  <div class="m"><div class="t">30 days<small>to assess</small></div><div><h3>Personal data stolen: Notifiable Data Breaches scheme</h3><p>Applies if you're covered by the Privacy Act: most businesses with turnover over $3 million, and some smaller ones such as health service providers. If you suspect a breach that could seriously harm people, you must take reasonable steps to assess it within 30 days. If it is an eligible breach, notify the people affected and the OAIC as soon as practicable. A fixed 72-hour deadline has been proposed in a draft bill but is not law yet. <a href="https://www.oaic.gov.au/privacy/notifiable-data-breaches">OAIC guidance</a></p></div></div>
+  <div class="m"><div class="t">72 hours<small>after paying</small></div><div><h3>You paid a ransom: ransomware payment report</h3><p>Businesses with annual turnover of $3 million or more must report a ransomware or cyber extortion payment to ASD within 72 hours of paying, or of finding out it was paid on their behalf. <a href="https://www.cyber.gov.au/report-and-recover/report">Report at cyber.gov.au</a></p></div></div>
+  <div class="m"><div class="t">ASAP<small>if tax data</small></div><div><h3>Tax or identity details: tell the ATO</h3><p>The ACSC says all tax-related security issues must be reported to the ATO.</p></div></div>
+ </div>
+ <div class="must nz">
+  <div class="m"><div class="t">72 hours<small>expected</small></div><div><h3>Personal data stolen: notifiable privacy breach</h3><p>Applies to every business and organisation, whatever its size. If a breach has caused or is likely to cause serious harm, you must notify the Privacy Commissioner and the people affected as soon as practicable. The Commissioner expects to hear within 72 hours of you knowing, even if you're still investigating. Not notifying is an offence. <a href="https://www.privacy.org.nz/notifyus">Use NotifyUs</a></p></div></div>
+  <div class="m"><div class="t">ASAP<small>recommended</small></div><div><h3>Any cyber incident: report to NCSC</h3><p>Not a legal duty for most businesses, but it's free, confidential and gets you advice on next steps. <a href="https://www.ncsc.govt.nz/report/">ncsc.govt.nz/report</a></p></div></div>
+ </div>
+</div></section>
+
+<style>
+.d{background:var(--warn);border-left:4px solid var(--warnline);border-radius:10px;padding:16px 18px}
+.d b{display:block;margin-bottom:2px}.d p{margin:0;color:var(--soft);font-size:15px}
+</style>
+<section id="dont"><div class="w">
+ <h2>Don't make it worse</h2>
+ <p class="lead">Common mistakes in the first day.</p>
+ <div class="dont">
+  <div class="d"><b>Don't pay straight away</b><p>Paying a ransom doesn't guarantee your data back or deleted. Get advice first.</p></div>
+  <div class="d"><b>Don't trust "money recovery" offers</b><p>People who contact you offering to get lost money back are usually scammers too.</p></div>
+  <div class="d"><b>Don't wipe and rebuild yet</b><p>Restoring too early can destroy evidence and leave the attacker's way in still open.</p></div>
+  <div class="d"><b>Don't go quiet</b><p>Tell staff early, then customers once you know the facts. Silence fuels rumours and scams that use your name.</p></div>
+ </div>
+</div></section>
+
+<style>
+.help{background:var(--top);color:#fff;border-radius:16px;padding:30px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.help h2{color:#fff}.help p{color:#cfe0df;margin:0}
+.ct{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.book{width:100%;justify-content:center;display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--mint);color:var(--top)!important;font-weight:700;text-decoration:none}
+.ct{min-width:0;width:100%;max-width:360px}
+.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.method{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;font-size:13.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff!important;font-family:Inter,sans-serif;font-weight:500;text-decoration:none;cursor:pointer}
+.mail{margin:2px 0 0 4px;font-size:14px;color:#cfe0df;user-select:all}
+.method:hover,.method:focus-visible{border-color:var(--mint);outline:none}
+.method svg{width:16px;height:16px;fill:none;stroke:var(--mint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:700px){.help{grid-template-columns:1fr}}
+</style>
+<section id="need-help"><div class="w">
+ <div class="help">
+  <div><h2>Need a hand right now?</h2><p>I'm Pavel Chmelar, an IT systems and security consultant on the Sunshine Coast. I help small businesses in Australia and New Zealand contain an incident, get back up and running, and close the gap that let it happen.</p></div>
+  <div class="ct">
+   <a class="book" href="https://calendly.com/pavelchmelar/30min" target="_blank" rel="noopener">Book a call</a>
+   <div class="methods">
+    <a class="method" href="tel:+61491040434"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>0491 040 434</a>
+    <a class="method" href="https://www.linkedin.com/in/pach/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+    <a class="method" href="https://pavelchmelar.com.au" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg>Website</a>
+    <button class="method" id="emailBtn" type="button" aria-label="Show email address"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg><span id="emailText">Show email</span></button>
+   </div>
+   <div class="mail" id="mailShow" hidden></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--soft);font-size:14px}
+footer p{margin:4px 0}
+</style>
+<footer><div class="w">
+ <p>General information only, not legal advice. Phone numbers and rules checked 18 December 2026; always confirm on the official sites linked above.</p>
+ <p><a href="../">← Back to the tracker</a> · Built by Pavel Chmelar</p>
+</div></footer>
+
+<style>body.c-au .nz,body.c-nz .au{display:none}</style>
+<script>
+{
+ const nzHost=/\.nz$/.test(location.hostname);
+ const q=new URLSearchParams(location.search).get('c');
+ let c=location.hash==='#nz'?'nz':location.hash==='#au'?'au':q==='nz'||q==='au'?q:nzHost?'nz':'au';
+ const set=x=>{c=x;document.body.className='c-'+x;
+  document.getElementById('b-au').setAttribute('aria-pressed',x==='au');
+  document.getElementById('b-nz').setAttribute('aria-pressed',x==='nz');
+  document.getElementById('brand').textContent=nzHost?'CYBERATTACKS.NZ':'CYBERATTACKS.AU';
+  document.documentElement.lang=x==='nz'?'en-NZ':'en-AU';};
+ document.getElementById('b-au').addEventListener('click',()=>set('au'));
+ document.getElementById('b-nz').addEventListener('click',()=>set('nz'));
+ set(c);
+ const eb=document.getElementById('emailBtn');
+ eb.addEventListener('click',()=>{const a=['it','pavelchmelar.com.au'].join('@');
+  if(eb.dataset.on){location.href='mailto:'+a;return}
+  eb.dataset.on=1;document.getElementById('emailText').textContent='Email me';eb.setAttribute('aria-label','Email '+a);
+  const m=document.getElementById('mailShow');m.textContent=a;m.hidden=false});
+}
+</script>
+</body>
+</html>
