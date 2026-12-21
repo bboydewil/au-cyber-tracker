@@ -577,6 +577,8 @@ $('cty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 {const dom=NZHOST?'CyberAttacks.nz':'CyberAttacks.au';$('brand').textContent=dom;$('fbrand').textContent=dom.toUpperCase();}
 $('toplogo').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
 setC(C);openHash(false);
+const wdHash=()=>{if(location.hash==='#watchdog'){const c=document.querySelector('.duo .pro');if(c)c.scrollIntoView({block:'center'});openSw()}};
+wdHash();addEventListener('hashchange',wdHash);
 });
 </script>
 </body>
