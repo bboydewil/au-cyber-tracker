@@ -107,21 +107,22 @@ footer p{margin:4px 0}
 
 <script>
 {
+const NZ=/\.nz$/.test(location.hostname);
 const Q=[
- ['Is two-step login (MFA) turned on for your email, banking and accounting software?','A code from an app or text as well as the password.','Turn on MFA for email first, then banking and accounting. Stolen email passwords are the most common way in.'],
- ['Are your important files backed up automatically, with one copy kept offline or separate?','Cloud sync alone (OneDrive, Dropbox) is not a backup: ransomware syncs too.','Set up automatic backups with one copy that ransomware can\'t reach, and test a restore once.'],
- ['Have you tested restoring from that backup in the last 12 months?','A backup you\'ve never restored is a hope, not a plan.','Pick one folder and restore it. If it takes more than a day, fix that before you need it.'],
- ['Do computers, phones and your website update automatically?','Including the router and any WordPress or Shopify plugins.','Switch on automatic updates everywhere and replace anything that no longer gets them.'],
- ['Do staff work day to day without admin rights on their computers?','Admin accounts used only when installing software.','Give everyone a normal account and keep admin logins separate. It stops most malware installing itself.'],
- ['Do you phone to confirm any change to a supplier\'s or customer\'s bank details?','Using a number you already have, not one from the email.','Make a rule: no bank detail change without a call to a known number. This stops invoice fraud, the costliest scam for small businesses.'],
- ['Does everyone use a dedicated password manager app, not just passwords saved in the browser?','For example Bitwarden or 1Password. Passwords saved in Chrome or Edge are an easy target for password-stealing malware.','Move the team to a dedicated password manager, starting with shared and admin logins, and turn off password saving in browsers.'],
- ['Do you have a list of suppliers that hold your data or can log in to your systems?','Payroll, accounting, booking, IT provider, website host, cloud apps.','Write the list: who they are, what data they hold, who to call. When one of them is breached, you\'ll know in minutes whether it affects you.'],
- ['Do you know who to call in the first hour of an attack?','IT provider, bank, insurer and the government cyber hotline.','Save the key numbers now. The first-response page on this site lists them for Australia and New Zealand.'],
- ['Have staff learned to spot a fake email or text in the last 12 months?','A short session or a practice phishing email counts.','Run a 20-minute session with real examples from the tracker. Staff are your best early warning.'],
+ ['Is two-step login (MFA) turned on for every staff email account, plus banking and accounting?','A code or app approval as well as the password. One unprotected mailbox is enough to send a fake invoice.','Turn on MFA for every email account first, then banking and accounting. Stolen email logins are the most common way in.'],
+ ['If ransomware locked every file tomorrow, could you get them back from a backup you\'ve tested this year?','Automatic backups with one copy kept separate. OneDrive or Dropbox sync alone doesn\'t count: ransomware syncs too.','Set up automatic backups with one copy that ransomware can\'t reach, then restore one folder to prove it works.'],
+ ['Do computers, phones and your website install updates automatically?','Including the router and any WordPress or Shopify plugins. Anything still on Windows 10 counts as No.','Switch on automatic updates everywhere, and replace anything that no longer gets security updates, including Windows 10 computers.'],
+ ['Are staff blocked from installing software on their own computers?','Installing should need a separate admin login that only you or your IT provider use.','Give everyone a standard account and keep admin logins separate. It stops most malware installing itself.'],
+ ['Do you phone a number you already have before changing anyone\'s bank details?','For suppliers, customers and staff. Never use a number from the email asking for the change.','Make a rule: no bank detail change without a call to a known number. This stops invoice fraud, one of the most common and costly scams for small businesses.'],
+ ['When someone leaves, are all their logins switched off on their last day?','Email, cloud apps, shared accounts and remote access. Change any shared passwords they knew.','Write a short leaver checklist that covers every system, and run it on the person\'s last day.'],
+ ['If your payroll, accounting or IT provider announced a breach tomorrow, would you know what of yours they hold?','Think of every supplier that holds your data or can log in to your systems.','Write a one-page list: each supplier, what data they hold or can reach, and who to call. When one is breached, you\'ll know in minutes whether it affects you.'],
+ ['Do you know who to call in the first hour of an attack?',NZ?'Your IT provider, bank, insurer and NCSC New Zealand on 0800 114 115.':'Your IT provider, bank, insurer and the Australian Cyber Security Hotline, 1300 CYBER1.','Save the key numbers now. The first-response page on this site lists them.'],
+ ['Do you know when you\'d have to report an attack to customers, a regulator or the government?',NZ?'Every business must tell the Privacy Commissioner and the people affected about a serious privacy breach, and the Commissioner expects to hear within 72 hours.':'Businesses over $3 million turnover must report a ransom payment to ASD within 72 hours, and serious data breaches go to the OAIC and the people affected.','Check now which rules apply to you, so you aren\'t working it out mid-attack. The first-response page on this site sets out the deadlines.'],
+ ['Have staff practised spotting a fake email or text in the last 12 months?','A short session or a practice phishing email counts.','Run a 20-minute session with real examples from the tracker. Staff are your best early warning.'],
 ];
 const ol=document.getElementById('qs');
 ol.innerHTML=Q.map((q,i)=>`<li class="q"><h2>${q[0]}</h2><p class="hint">${q[1]}</p><div class="opts" role="radiogroup" aria-label="Question ${i+1}">${[['y','Yes'],['u','Not sure'],['n','No']].map(o=>`<label><input type="radio" name="q${i}" id="q${i}${o[0]}" value="${o[0]}"><span>${o[1]}</span></label>`).join('')}</div></li>`).join('');
-if(/\.nz$/.test(location.hostname))document.getElementById('brand').textContent='CYBERATTACKS.NZ';
+if(NZ)document.getElementById('brand').textContent='CYBERATTACKS.NZ';
 const $=i=>document.getElementById(i);
 function upd(){
  const a=Q.map((_,i)=>(document.querySelector(`input[name=q${i}]:checked`)||{}).value);
