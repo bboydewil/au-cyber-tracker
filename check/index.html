@@ -7,6 +7,9 @@
 <meta name="claude:search" content="A ten-question yes/no cyber security self-check for small businesses in Australia and New Zealand. The owner answers each question, gets a traffic-light score and a short list of gaps with one plain fix each, plus an option to book a review. Dark teal header, question cards with three answer buttons, like a quiz or health check.">
 <meta name="description" content="Ten yes/no questions. See where your business is exposed and what to fix first. Answers stay in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+if(/(^|\.)(pavelchmelar\.com\.au|cyberattacks\.(au|nz))$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xi19ppfn2s");}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--top:#0C2B35;--mint:#3DE8C9;--teal:#018076;--bg:light-dark(#ffffff,#0a1f26);--ink:light-dark(#0A2322,#e6f0ef);--soft:light-dark(#4d6463,#a9bdbc);--card:light-dark(#f2faf9,#112c35);--line:light-dark(#d6e6e4,#1f3f49);--g:#12a36f;--a:#e8962a;--r:#d64545}
@@ -63,7 +66,7 @@ ol.qs{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:q}
 </style>
 <main>
  <div class="prog"><div class="w"><div class="bar"><i id="pb"></i></div><b id="pt">0 of 10 answered</b></div></div>
- <div class="w"><ol class="qs" id="qs"></ol></div>
+ <div class="w"><ol class="qs" id="qs" data-clarity-mask="true"></ol></div>
 </main>
 
 <style>
@@ -88,7 +91,7 @@ ol.qs{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:q}
 @media(max-width:640px){.cta{grid-template-columns:1fr}}
 </style>
 <section id="res"><div class="w">
- <div class="rbox" id="rbox"><p class="wait" id="wait">Answer all 10 questions to see your result. "Not sure" counts as a gap: if you don't know, it's worth checking.</p><div id="out" hidden></div></div>
+ <div class="rbox" id="rbox" data-clarity-mask="true"><p class="wait" id="wait">Answer all 10 questions to see your result. "Not sure" counts as a gap: if you don't know, it's worth checking.</p><div id="out" hidden></div></div>
  <div class="cta">
   <div><h3>Want a second pair of eyes?</h3><p>I'm Pavel Chmelar, an IT systems and security consultant. In a 30-minute call we go through your gaps and I tell you which to fix first, and roughly what it costs. No sales pitch.</p></div>
   <div class="bt"><a class="book" href="https://calendly.com/pavelchmelar/30min" target="_blank" rel="noopener">Book a free 30-minute review</a><a class="sec" href="../help/">Been hit already? Start here</a></div>
@@ -102,6 +105,7 @@ footer p{margin:4px 0}
 </style>
 <footer><div class="w">
  <p>Based on the basics recommended by the Australian Cyber Security Centre and New Zealand's NCSC (Own Your Online). A quick self-check, not an audit.</p>
+ <p>This page uses Microsoft Clarity to count visits and see how the page is used. Your answers and result are hidden from it, so they stay in your browser.</p>
  <p><a href="../">← Back to the tracker</a> · Built by Pavel Chmelar</p>
 </div></footer>
 
